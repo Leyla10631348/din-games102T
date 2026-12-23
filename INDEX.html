@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>بازی آموزشی درس دوم: قدرت پرواز (سرمایه‌های انسان) - دین و زندگی دهم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta palette) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdfaf5;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+      --error-border: #e2a8a8;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbe8e8;
+      --on-error-container: #7a1919;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --positive-container: #e1efe9;
+      --warning: #8f6524;
+      --warning-container: #f7eedb;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+      --font-quran: 'Amiri', serif;
+      --font-nastaliq: 'Noto Nastaliq Urdu', serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.18rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Radii & effects */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.09);
+      --focus-ring-shadow: 0 0 0 3px rgb(184 74 36 / 0.16);
+      --selected-ring-shadow: 0 0 0 2px rgb(184 74 36 / 0.25);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Masthead */
+    .hero-masthead {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      position: relative;
+    }
+    .bismillah-calligraphy {
+      font-family: var(--font-nastaliq);
+      font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+      line-height: 2.2;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+      font-weight: 400;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .producer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+    }
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Student Identity Bar */
+    .student-gate-card {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      text-align: right;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring-shadow);
+    }
+    .field-feedback {
+      font-size: var(--label-size);
+      color: var(--error);
+      font-weight: 600;
+      min-height: 1.25rem;
+    }
+    .field-feedback.is-ok {
+      color: var(--positive);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* KPI Arch Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .arch-value {
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Management Dashboard Controls */
+    .dashboard-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .dashboard-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .filter-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .filter-heading {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container);
+    }
+    .chip-btn.is-selected {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    /* Game Arena */
+    .arena-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .arena-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-terracotta {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-brass {
+      background: var(--warning-container);
+      color: var(--warning);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Quranic Verse Display */
+    .quran-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--featured-border);
+      border-right: 5px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quran-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .quran-arabic {
+      font-family: var(--font-quran);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      line-height: 2.1;
+      color: var(--on-surface);
+      text-align: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+    }
+    .quran-translation {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      background: var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      line-height: 1.8;
+    }
+
+    /* Question Prompt & Interactive Areas */
+    .question-text {
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.28rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .options-grid.two-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      text-align: right;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-tertiary-container);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .option-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      font-weight: 800;
+      font-size: var(--label-size);
+      flex-shrink: 0;
+    }
+
+    /* Matching Game */
+    .matching-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .match-column {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .match-col-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--secondary);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--warm-hairline);
+    }
+    .match-item {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: right;
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .match-item:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .match-item.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--selected-ring-shadow);
+    }
+    .match-item.is-matched {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-tertiary-container);
+      cursor: default;
+    }
+    .match-item.is-flash-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    /* Riddle Clues */
+    .riddle-clues {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .clue-card {
+      background: var(--warning-container);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Descriptive Box */
+    .descriptive-area {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .essay-textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.8;
+      resize: vertical;
+    }
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring-shadow);
+    }
+    .rubric-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .rubric-chip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .rubric-chip.is-hit {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Feedback Box */
+    .feedback-panel {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.is-positive {
+      background: var(--positive-container);
+      border: 1px solid var(--emerald-border);
+    }
+    .feedback-panel.is-negative {
+      background: var(--error-container);
+      border: 1px solid var(--error-border);
+    }
+    .feedback-panel.is-info {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+    }
+    .feedback-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-explanation {
+      background: var(--surface-paper);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      line-height: 1.85;
+    }
+
+    /* Badges & Leaderboard & Report */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .honor-badge {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+      opacity: 0.55;
+      filter: grayscale(0.7);
+      transition: opacity var(--dur-short) var(--ease-out), filter var(--dur-short) var(--ease-out);
+    }
+    .honor-badge.is-unlocked {
+      opacity: 1;
+      filter: none;
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+      box-shadow: var(--soft-shadow);
+    }
+    .honor-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto;
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary);
+    }
+    .honor-badge.is-unlocked .honor-icon {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      border-color: var(--emerald-border);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+      background: var(--surface-paper);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    .data-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .data-table td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table tr.is-current-user {
+      background: var(--primary-container);
+      font-weight: 700;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .report-box {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .chart-box {
+      min-height: 290px;
+      position: relative;
+    }
+    .stat-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stat-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Reference Atlas */
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .atlas-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .arena-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    .hidden-view { display: none !important; }
+
+    .site-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-lg) var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    @keyframes fadeDrift {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filters-grid { grid-template-columns: 1fr; }
+      .report-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .student-gate-card { grid-template-columns: 1fr; }
+      .options-grid.two-cols { grid-template-columns: 1fr; }
+      .matching-grid { grid-template-columns: 1fr; }
+      .arena-card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 1. Hero Masthead -->
+    <header class="hero-masthead">
+      <p class="bismillah-calligraphy" lang="ar">بسم الله الرحمن الرحیم</p>
+      <h1 class="hero-title">درس دوم: <em>قدرت پرواز</em> (سرمایه‌های انسان) — دین و زندگی دهم</h1>
+      <div class="ornament-rule" aria-hidden="true">◆ میدان تعاملی تفکر، تدبّر و خودشناسی ◆</div>
+      <div class="hero-meta-row">
+        <span class="producer-pill">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>تهیه‌کننده: لیلا بیگی خردمند</span>
+        </span>
+        <span>منبع: کتاب درسی دین و زندگی (۱) پایه دهم — بخش اول: تفکر و اندیشه</span>
+      </div>
+    </header>
+
+    <!-- 2. Student Name Entry & Profile Card -->
+    <section class="student-gate-card" aria-label="مشخصات دانش‌آموز">
+      <div class="field-group">
+        <label class="field-label" for="student-name-input">
+          <i data-lucide="user-check" aria-hidden="true"></i>
+          <span>نام و نام خانوادگی کامل دانش‌آموز</span>
+        </label>
+        <input
+          type="text"
+          id="student-name-input"
+          class="text-input"
+          placeholder="مثال: سارا محمدی"
+          autocomplete="name"
+        >
+        <div id="student-name-feedback" class="field-feedback" aria-live="polite">
+          برای ثبت کارنامه، مدال‌ها و حضور در جدول رتبه‌بندی، نام کامل خود را وارد و ثبت کنید.
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); align-items:center;">
+        <button type="button" class="btn btn-primary" onclick="saveStudentProfile()">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>ثبت نام و شروع مسیر</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>بازنشانی پیشرفت</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. KPI Arch Cards -->
+    <section class="kpi-grid" aria-label="خلاصه وضعیت دانش‌آموز">
+      <article class="arch-card is-featured">
+        <div class="arch-label">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>امتیاز کل پرواز</span>
+        </div>
+        <div class="arch-value" id="kpi-score">۰</div>
+        <div class="arch-caption" id="kpi-rank-label">سطح: جویندهٔ راه</div>
+      </article>
+      <article class="arch-card">
+        <div class="arch-label">
+          <i data-lucide="target" aria-hidden="true"></i>
+          <span>پیشرفت کل درس</span>
+        </div>
+        <div class="arch-value" id="kpi-progress">۰ از ۳۷</div>
+        <div class="arch-caption" id="kpi-accuracy">دقت پاسخ‌گویی: ۰٪</div>
+      </article>
+      <article class="arch-card">
+        <div class="arch-label">
+          <i data-lucide="medal" aria-hidden="true"></i>
+          <span>نشان‌های افتخار</span>
+        </div>
+        <div class="arch-value" id="kpi-badges">۰ از ۶</div>
+        <div class="arch-caption" id="kpi-streak">زنجیره درست متوالی: ۰</div>
+      </article>
+      <article class="arch-card">
+        <div class="arch-label">
+          <i data-lucide="clock" aria-hidden="true"></i>
+          <span>زمان‌سنج هوشمند</span>
+        </div>
+        <div class="arch-value" id="kpi-timer">۰۰:۰۰</div>
+        <div class="arch-caption">
+          <button type="button" class="btn btn-secondary btn-sm" id="timer-toggle-btn" onclick="toggleTimerPause()">توقف زمان</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. Management Dashboard -->
+    <section class="dashboard-panel" aria-label="داشبورد مدیریتی بازی">
+      <div class="dashboard-header">
+        <h2 class="section-title">
+          <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+          <span>داشبورد مدیریتی و انتخاب مراحل</span>
+        </h2>
+        <nav class="nav-tabs" aria-label="بخش‌های برنامه">
+          <button type="button" class="nav-tab-btn is-active" data-view="arena" onclick="switchView('arena')">
+            <i data-lucide="gamepad-2" aria-hidden="true"></i>
+            <span>میدان بازی</span>
+          </button>
+          <button type="button" class="nav-tab-btn" data-view="report" onclick="switchView('report')">
+            <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+            <span>گزارش کامل پیشرفت</span>
+          </button>
+          <button type="button" class="nav-tab-btn" data-view="badges" onclick="switchView('badges')">
+            <i data-lucide="trophy" aria-hidden="true"></i>
+            <span>مدال‌ها و رتبه‌بندی</span>
+          </button>
+          <button type="button" class="nav-tab-btn" data-view="atlas" onclick="switchView('atlas')">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            <span>درس‌نامه آیات و مفاهیم</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="filters-grid">
+        <div class="filter-block">
+          <span class="filter-heading">سطح‌بندی مرحله</span>
+          <div class="chip-row" id="difficulty-chips">
+            <button type="button" class="chip-btn is-selected" data-diff="all" onclick="setDifficultyFilter('all')">همه سطوح</button>
+            <button type="button" class="chip-btn" data-diff="easy" onclick="setDifficultyFilter('easy')">آسان</button>
+            <button type="button" class="chip-btn" data-diff="medium" onclick="setDifficultyFilter('medium')">متوسط</button>
+            <button type="button" class="chip-btn" data-diff="hard" onclick="setDifficultyFilter('hard')">سخت</button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <span class="filter-heading">نوع بازی و پرسش</span>
+          <div class="chip-row" id="type-chips">
+            <button type="button" class="chip-btn is-selected" data-qtype="all" onclick="setTypeFilter('all')">همه انواع</button>
+            <button type="button" class="chip-btn" data-qtype="mcq" onclick="setTypeFilter('mcq')">چهارگزینه‌ای</button>
+            <button type="button" class="chip-btn" data-qtype="tf" onclick="setTypeFilter('tf')">درست و نادرست</button>
+            <button type="button" class="chip-btn" data-qtype="matching" onclick="setTypeFilter('matching')">جورکردنی</button>
+            <button type="button" class="chip-btn" data-qtype="riddle" onclick="setTypeFilter('riddle')">معمایی</button>
+            <button type="button" class="chip-btn" data-qtype="conceptual" onclick="setTypeFilter('conceptual')">مفهومی</button>
+            <button type="button" class="chip-btn" data-qtype="descriptive" onclick="setTypeFilter('descriptive')">تشریحی</button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <span class="filter-heading">محور محتوایی درس دوم</span>
+          <div class="chip-row" id="topic-chips">
+            <button type="button" class="chip-btn is-selected" data-topic="all" onclick="setTopicFilter('all')">همه محورها</button>
+            <button type="button" class="chip-btn" data-topic="verses" onclick="setTopicFilter('verses')">آیات و تدبّر</button>
+            <button type="button" class="chip-btn" data-topic="capitals" onclick="setTopicFilter('capitals')">سرمایه‌های درونی</button>
+            <button type="button" class="chip-btn" data-topic="proportion" onclick="setTopicFilter('proportion')">تناسب سرمایه و هدف</button>
+            <button type="button" class="chip-btn" data-topic="barriers" onclick="setTopicFilter('barriers')">موانع راه و شیطان</button>
+            <button type="button" class="chip-btn" data-topic="hadith" onclick="setTopicFilter('hadith')">احادیث و اشعار</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: GAME ARENA -->
+    <section id="view-arena" class="arena-card" aria-label="محیط اجرای بازی">
+      <div class="arena-topbar">
+        <div class="badge-group">
+          <span class="badge-terracotta" id="q-counter-badge">مرحله ۱ از ۳۷</span>
+          <span class="badge-emerald" id="q-type-badge">چهارگزینه‌ای</span>
+          <span class="badge-brass" id="q-diff-badge">سطح: آسان</span>
+          <span class="badge-emerald" id="q-topic-badge">محور: سرمایه‌های درونی</span>
+        </div>
+        <div class="timer-box">
+          <i data-lucide="hourglass" aria-hidden="true"></i>
+          <span>زمان این سؤال:</span>
+          <span id="q-timer-display">۰۰:۰۰</span>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-label="نوار پیشرفت مراحل فیلترشده">
+        <div class="progress-fill" id="arena-progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <div id="question-stage"></div>
+
+      <div id="feedback-container"></div>
+
+      <div class="arena-actions">
+        <div style="display:flex; gap: var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" id="prev-q-btn" onclick="navigateQuestion(-1)">
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+            <span>سؤال قبلی</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="next-unsolved-btn" onclick="jumpToNextUnsolved()">
+            <i data-lucide="compass" aria-hidden="true"></i>
+            <span>پرش به سؤال پاسخ‌داده‌نشده</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary" id="next-q-btn" onclick="navigateQuestion(1)">
+          <span>سؤال بعدی</span>
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PROGRESS REPORT -->
+    <section id="view-report" class="dashboard-panel hidden-view" aria-label="گزارش کامل پیشرفت">
+      <div class="dashboard-header">
+        <h2 class="section-title">
+          <i data-lucide="clipboard-check" aria-hidden="true"></i>
+          <span>کارنامه و گزارش تحلیلی پیشرفت — <span id="report-student-name">دانش‌آموز مهمان</span></span>
+        </h2>
+        <button type="button" class="btn btn-emerald btn-sm" onclick="exportProgressReport()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>دریافت گزارش متنی کارنامه</span>
+        </button>
+      </div>
+
+      <div class="report-grid">
+        <div class="report-box">
+          <h3 style="margin:0; font-size: var(--subhead-size);">نمودار عملکرد بر اساس محورهای درس</h3>
+          <div class="chart-box">
+            <canvas id="topic-performance-chart"></canvas>
+          </div>
+        </div>
+        <div class="report-box">
+          <h3 style="margin:0; font-size: var(--subhead-size);">وضعیت تفکیکی بر اساس نوع بازی و سطح دشواری</h3>
+          <div id="breakdown-bars" style="display:grid; gap: var(--space-md);"></div>
+        </div>
+      </div>
+
+      <div class="report-box">
+        <h3 style="margin:0; font-size: var(--subhead-size);">گزارش سؤالات پاسخ‌داده‌شده</h3>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ردیف</th>
+                <th>عنوان / محور سؤال</th>
+                <th>نوع بازی</th>
+                <th>سطح</th>
+                <th>نتیجه</th>
+                <th>امتیاز کسب‌شده</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BADGES & LEADERBOARD -->
+    <section id="view-badges" class="dashboard-panel hidden-view" aria-label="نشان‌های افتخار و جدول رتبه‌بندی">
+      <div class="dashboard-header">
+        <h2 class="section-title">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>مدال‌ها و نشان‌های افتخار درس قدرت پرواز</span>
+        </h2>
+      </div>
+      <div class="badges-grid" id="badges-grid"></div>
+
+      <div class="ornament-rule" aria-hidden="true">◆ جدول رتبه‌بندی دانش‌آموزان ◆</div>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>رتبه</th>
+              <th>نام دانش‌آموز</th>
+              <th>سطح عنوان</th>
+              <th>تعداد حل‌شده</th>
+              <th>مدال‌ها</th>
+              <th>امتیاز کل</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 4: LESSON ATLAS (REFERENCE) -->
+    <section id="view-atlas" class="dashboard-panel hidden-view" aria-label="مرور جامع آیات، سرمایه‌ها و احادیث درس دوم">
+      <div class="dashboard-header">
+        <h2 class="section-title">
+          <i data-lucide="book-open-check" aria-hidden="true"></i>
+          <span>اطلس جامع درس دوم: قدرت پرواز (منبع مرور قبل و حین بازی)</span>
+        </h2>
+      </div>
+      <div class="atlas-grid" id="atlas-grid"></div>
+    </section>
+
+    <footer class="site-footer">
+      طراحی‌شده بر اساس متن کامل درس دوم «قدرت پرواز» — کتاب دین و زندگی (۱) پایه دهم (چاپ ۱۴۰۵) | تهیه‌کننده: لیلا بیگی خردمند
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. COMPLETE DOMAIN DATA GROUNDED IN LESSON 2 (GHODRAT-E PARVAZ)
+    // =========================================================================
+    const DIFF_LABELS = {
+      easy: `آسان`,
+      medium: `متوسط`,
+      hard: `سخت`
+    };
+    const DIFF_POINTS = {
+      easy: 10,
+      medium: 15,
+      hard: 20
+    };
+    const TYPE_LABELS = {
+      mcq: `چهارگزینه‌ای`,
+      tf: `درست و نادرست`,
+      matching: `جورکردنی (وصل‌کردنی)`,
+      riddle: `معمایی`,
+      conceptual: `مفهومی`,
+      descriptive: `تشریحی`
+    };
+    const TOPIC_LABELS = {
+      verses: `آیات و تدبّر`,
+      capitals: `سرمایه‌های درونی`,
+      proportion: `تناسب سرمایه و هدف`,
+      barriers: `موانع راه و شیطان`,
+      hadith: `احادیث و اشعار`
+    };
+
+    const QURAN_VERSES = {
+      room30: {
+        ref: `سوره روم، آیه ۳۰`,
+        arabic: `فَأَقِمْ وَجْهَكَ لِلدِّينِ حَنِيفًا ۚ فِطْرَةَ اللَّهِ الَّتِي فَطَرَ النَّاسَ عَلَيْهَا ۚ لَا تَبْدِيلَ لِخَلْقِ اللَّهِ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ وَلَٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ`,
+        translation: `روی خود را حق‌گرایانه به سوی دین خدا قرار ده؛ همان سرشتی که خدا مردم را بر آن آفرید. آفرینش خدا دستخوش تبدیل و تغییر نمی‌شود؛ این همان دین استوار و پابرجاست، گرچه اکثر مردم نمی‌دانند.`
+      },
+      imran190: {
+        ref: `سوره آل‌عمران، آیات ۱۹۰ و ۱۹۱`,
+        arabic: `إِنَّ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ وَاخْتِلَافِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ لِأُولِي الْأَلْبَابِ ۝ الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ`,
+        translation: `در آفرینش آسمان‌ها و زمین و آمد و شد شب و روز نشانه‌هایی برای خردمندان است؛ همانان که خدا را یاد می‌کنند چه ایستاده و چه نشسته و چه خوابیده بر پهلوهایشان و تفکر می‌کنند در آفرینش آسمان‌ها و زمین [و می‌گویند:] پروردگارا، اینها را بیهوده نیافریده‌ای؛ منزهی تو، ما را از عذاب آتش در امان بدار.`
+      },
+      shams7: {
+        ref: `سوره شمس، آیات ۷ و ۸`,
+        arabic: `وَنَفْسٍ وَمَا سَوَّاهَا ۝ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا`,
+        translation: `سوگند به نفس و آن که سامانش داد؛ آن‌گاه بدکاری و تقوایش را به او الهام کرد.`
+      },
+      insan3: {
+        ref: `سوره انسان، آیه ۳`,
+        arabic: `إِنَّا هَدَيْنَاهُ السَّبِيلَ إِمَّا شَاكِرًا وَإِمَّا كَفُورًا`,
+        translation: `ما راه را به او نشان دادیم؛ یا سپاسگزار خواهد بود و یا ناسپاس.`
+      },
+      qiyamat2: {
+        ref: `سوره قیامت، آیه ۲`,
+        arabic: `وَلَا أُقْسِمُ بِالنَّفْسِ اللَّوَّامَةِ`,
+        translation: `و سوگند به نفس ملامت‌کننده (سرزنشگر).`
+      },
+      baqarah168: {
+        ref: `سوره بقره، آیه ۱۶۸`,
+        arabic: `يَا أَيُّهَا النَّاسُ كُلُوا مِمَّا فِي الْأَرْضِ حَلَالًا طَيِّبًا وَلَا تَتَّبِعُوا خُطُوَاتِ الشَّيْطَانِ`,
+        translation: `ای مردم، حلال و پاکیزه‌های زمین را بخورید و تابع گام‌های شیطان نباشید.`
+      },
+      baqarah170: {
+        ref: `سوره بقره، آیات ۱۷۰ و ۱۷۱`,
+        arabic: `أَوَلَوْ كَانَ آبَاؤُهُمْ لَا يَعْقِلُونَ شَيْئًا وَلَا يَهْتَدُونَ ۝ وَمَثَلُ الَّذِينَ كَفَرُوا كَمَثَلِ الَّذِي يَنْعِقُ بِمَا لَا يَسْمَعُ إِلَّا دُعَاءً وَنِدَاءً ۚ صُمٌّ بُكْمٌ عُمْيٌ فَهُمْ لَا يَعْقِلُونَ`,
+        translation: `گرچه نیاکانشان چیزی نیندیشیده و راهی نیافته باشند. داستان کسانی که کفر ورزیدند، همانند آن شخصی است که تنها صدایی می‌شنود [و چیزی از آن نمی‌فهمد]؛ اینان ناشنوا و گنگ و نابینای واقعی‌اند و از همین رو اهل تعقل کردن نیستند.`
+      },
+      yusuf53: {
+        ref: `سوره یوسف، آیه ۵۳`,
+        arabic: `إِنَّ النَّفْسَ لَأَمَّارَةٌ بِالسُّوءِ إِلَّا مَا رَحِمَ رَبِّي`,
+        translation: `همانا که نفس به شدّت آدمی را به بدی می‌خواند، مگر این که خدا او را مورد لطف قرار دهد.`
+      },
+      ibrahim22: {
+        ref: `سوره ابراهیم، آیه ۲۲ (ترجمه مندرج در درس)`,
+        arabic: `وَقَالَ الشَّيْطَانُ لَمَّا قُضِيَ الْأَمْرُ إِنَّ اللَّهَ وَعَدَكُمْ وَعْدَ الْحَقِّ وَوَعَدتُّكُمْ فَأَخْلَفْتُكُمْ ۖ وَمَا كَانَ لِيَ عَلَيْكُم مِّن سُلْطَانٍ إِلَّا أَن دَعَوْتُكُمْ فَاسْتَجَبْتُمْ لِي ۖ فَلَا تَلُومُونِي وَلُومُوا أَنفُسَكُم`,
+        translation: `خداوند به شما وعدهٔ حق داد؛ اما من به شما وعده‌ای دیگر دادم و خلاف آن عمل کردم. البته من بر شما تسلطی نداشتم؛ فقط شما را به گناه دعوت کردم. این خودتان بودید که دعوت مرا پذیرفتید. امروز خود را سرزنش کنید نه مرا. امروز نه من می‌توانم به شما کمکی کنم و نه شما می‌توانید مرا نجات دهید.`
+      }
+    };
+
+    // 37 Rich Questions (ZERO fill-in-the-blank!)
+    const QUESTIONS = [
+      // ---------------- MCQ (9) ----------------
+      {
+        id: `q1`,
+        type: `mcq`,
+        difficulty: `easy`,
+        topic: `capitals`,
+        title: `سودمندترین دانش برای تقرب به خدا`,
+        prompt: `بر اساس مقدمه درس دوم، جامع‌ترین هدف زندگی انسان «تقرّب به خدا» است. اولین گام برای حرکت در این مسیر و سودمندترین دانش‌ها کدام است؟`,
+        options: [
+          `خودشناسی (شناخت سرمایه‌ها، استعدادها و موانع حرکت)`,
+          `آشنایی با فنون کسب ثروت و پیشرفت مادی`,
+          `مطالعه تاریخ زندگی حیوانات و گیاهان`,
+          `دوری کامل از تمامی نعمت‌های طبیعی زمین`
+        ],
+        correctIndex: 0,
+        explanation: `طبق متن درس دوم (با استناد به حدیث غررالحکم)، اولین گام برای حرکت در مسیر رشد و کمال و تقرب به خدا، «خودشناسی» یعنی شناخت سرمایه‌ها، توانایی‌ها و استعدادها و چگونگی به کارگیری آن‌ها و نیز شناخت موانع حرکت است؛ از این رو خودشناسی سودمندترین دانش‌ها شمرده شده است.`
+      },
+      {
+        id: `q2`,
+        type: `mcq`,
+        difficulty: `easy`,
+        topic: `verses`,
+        ayahKey: `imran190`,
+        title: `ویژگی خردمندان در سوره آل‌عمران`,
+        prompt: `با توجه به آیات ۱۹۰ و ۱۹۱ سوره آل‌عمران، خروجی تفکر در آفرینش آسمان‌ها و زمین برای «اولی‌الألباب» (خردمندان) کدام باور و دعا است؟`,
+        options: [
+          `پی بردن به هدفمند بودن آفرینش و درخواست امان از عذاب آتش`,
+          `تکیه بر شانس و تصادف در پیدایش شب و روز`,
+          `اکتفا به یاد خدا فقط در حالت ایستاده و هنگام نماز`,
+          `توجیه بی‌هدفی جهان به دلیل ناتوانی انسان از درک کامل آن`
+        ],
+        correctIndex: 0,
+        explanation: `خردمندان (اولی‌الألباب) در همه حال (ایستاده، نشسته و خوابیده بر پهلو) به یاد خدا هستند و با تفکر در آفرینش، به این نتیجه می‌رسند که «پروردگارا این‌ها را بیهوده نیافریده‌ای» و با تسبیح خدا از او می‌خواهند که آن‌ها را از عذاب آتش در امان بدارد.`
+      },
+      {
+        id: `q3`,
+        type: `mcq`,
+        difficulty: `easy`,
+        topic: `verses`,
+        ayahKey: `insan3`,
+        title: `معنای سرمایهٔ اراده در سوره انسان`,
+        prompt: `آیه ۳ سوره انسان به کدام یک از سرمایه‌های درونی انسان اشاره مستقیم دارد؟`,
+        options: [
+          `اراده و اختیار انسان در گزینش راه سپاسگزاری یا ناسپاسی`,
+          `سرزنش درونی انسان پس از ارتکاب خطا و گناه`,
+          `فرستادن کتاب راهنما و پیامبران از سوی خداوند`,
+          `وسوسه‌گری شیطان در پایان عمر انسان`
+        ],
+        correctIndex: 0,
+        explanation: `خداوند ما را صاحب اراده آفرید و مسئول سرنوشت خویش قرار داد؛ سپس راه رستگاری و راه شقاوت را معرفی کرد تا با تشخیص و اختیار خود راه درست را برگزینیم. آیه «إِنَّا هَدَيْنَاهُ السَّبِيلَ إِمَّا شَاكِرًا وَإِمَّا كَفُورًا» بیانگر همین سرمایهٔ اختیار و اراده است.`
+      },
+      {
+        id: `q4`,
+        type: `mcq`,
+        difficulty: `medium`,
+        topic: `verses`,
+        ayahKey: `shams7`,
+        title: `الهام فجور و تقوا در سوره شمس`,
+        prompt: `در عبارت «فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا» از سوره شمس، چه سرمایه‌ای در وجود انسان معرفی شده است؟`,
+        options: [
+          `شناخت خیر و نیکی و گرایش به آن و شناخت بدی و زشتی و بیزاری از آن`,
+          `توانایی ابداع هزاران شاخهٔ علوم تجربی و صنعت آشپزی`,
+          `اجبار انسان به انجام کارهای نیک بدون داشتن اختیار`,
+          `وجود دو فرشته در راست و چپ انسان برای ثبت اعمال`
+        ],
+        correctIndex: 0,
+        explanation: `سرمایهٔ چهارم در درس دوم همان «وجدان اخلاقی» است که خداوند به واسطهٔ آن شناخت خیر و نیکی (چون صداقت، عزت نفس و عدالت) و گرایش به آن و همچنین شناخت بدی و زشتی (چون دورویی، ریا و ظلم) و بیزاری از آن را در وجود ما نهاده است.`
+      },
+      {
+        id: `q5`,
+        type: `mcq`,
+        difficulty: `medium`,
+        topic: `verses`,
+        ayahKey: `room30`,
+        title: `سرشت خدایی و دین استوار`,
+        prompt: `بر اساس آیه ۳۰ سوره روم، فطرتی که خداوند مردم را بر آن آفریده چه ویژگی بنیادینی دارد؟`,
+        options: [
+          `ثابت و همیشگی است و دستخوش تبدیل و تغییر نمی‌شود`,
+          `تنها در دوران کودکی فعال است و در بزرگسالی از بین می‌رود`,
+          `بر اثر تغییر آداب و رسوم هر جامعه به کلی دگرگون می‌گردد`,
+          `مختص عده‌ای خاص از پیامبران است و در عموم مردم وجود ندارد`
+        ],
+        correctIndex: 0,
+        explanation: `آیه ۳۰ سوره روم تصریح می‌کند: «لَا تَبْدِيلَ لِخَلْقِ اللَّهِ»؛ یعنی این سرشت خداجویی و حق‌گرایی در آفرینش همهٔ انسان‌ها ثابت و تغییرناپذیر است و گاهی غفلت‌ها سبب دوری ما از یاد خدا می‌شود، ولی هنگام بازگشت به خود، او را در کنار خویش می‌یابیم.`
+      },
+      {
+        id: `q6`,
+        type: `mcq`,
+        difficulty: `medium`,
+        topic: `barriers`,
+        ayahKey: `yusuf53`,
+        title: `کلام حضرت یوسف (ع) دربارهٔ مانع درونی`,
+        prompt: `حضرت یوسف (ع) در مقابل پادشاه مصر و هنگامی که پاکدامنی او آشکار شد، چه توصیفی از نفس امّاره ارائه فرمود؟`,
+        options: [
+          `نفس به شدّت آدمی را به بدی فرا می‌خواند، مگر آنکه رحمت پروردگار شامل حال او شود`,
+          `نفس انسان همواره پاک است و فقط محیط بیرونی باعث گناه می‌شود`,
+          `انسان پس از ارتکاب گناه بلافاصله خود را سرزنش می‌کند و توبه می‌نماید`,
+          `شیطان از درون بدن انسان بر قلب او مسلط می‌شود و اراده را سلب می‌کند`
+        ],
+        correctIndex: 0,
+        explanation: `در سوره یوسف آیه ۵۳، حضرت یوسف (ع) مانع اول حرکت به سوی خدا را چنین معرفی می‌فرماید: «إِنَّ النَّفْسَ لَأَمَّارَةٌ بِالسُّوءِ إِلَّا مَا رَحِمَ رَبِّي». نفس امّاره توجهش صرفاً به بُعد بدنی و حیوانی است و با هر روش درست یا نادرست به دنبال لذت‌های حیوانی می‌رود.`
+      },
+      {
+        id: `q7`,
+        type: `mcq`,
+        difficulty: `hard`,
+        topic: `verses`,
+        ayahKey: `baqarah170`,
+        title: `توصیف قرآن از بی‌تعقلان در سوره بقره`,
+        prompt: `در آیات ۱۷۰ و ۱۷۱ سوره بقره، قرآن کریم کسانی را که از سرمایهٔ عقل بهره نمی‌برند و کورکورانه از نیاکان خود پیروی می‌کنند به چه کسانی تشبیه کرده است؟`,
+        options: [
+          `ناشنوایان، گنگ‌ها و نابینایان واقعی که تنها صدایی می‌شنوند اما معنایش را نمی‌فهمند`,
+          `مسافرانی که در جاده بدون نقشه و چراغ راهنما به سرعت حرکت می‌کنند`,
+          `کشاورزانی که دانه گندم را بدون آبیاری در خاک رها می‌سازند`,
+          `نگهبانانی که هنگام هجوم دشمن در قلعه را باز می‌گذارند`
+        ],
+        correctIndex: 0,
+        explanation: `آیه ۱۷۱ سوره بقره کافران بی‌تعقل را به کسی تشبیه می‌کند که تنها صدایی می‌شنود و مفهومی در نمی‌یابد و می‌فرماید: «صُمٌّ بُكْمٌ عُمْيٌ فَهُمْ لَا يَعْقِلُونَ»؛ یعنی ناشنوا و گنگ و نابینای واقعی‌اند، زیرا از قوهٔ عقل بهره نمی‌برند.`
+      },
+      {
+        id: `q8`,
+        type: `mcq`,
+        difficulty: `hard`,
+        topic: `capitals`,
+        title: `نسبت راهنمایان الهی با اصول دین`,
+        prompt: `سرمایهٔ ششم انسان در درس دوم «فرستادن راهنمایان الهی همراه با کتاب راهنما برای نشان دادن راه سعادت» است. این سرمایه به کدام یک از اصول دین اشاره دارد؟`,
+        options: [
+          `نبوّت`,
+          `توحید`,
+          `معاد`,
+          `عدل`
+        ],
+        correctIndex: 0,
+        explanation: `خداوند علاوه بر سرمایه‌های درونی (عقل، اراده، فطرت خداجویی، وجدان اخلاقی و نفس لوّامه)، انسان را تنها نگذاشته و پیامبران و راهنمایان الهی را همراه با کتاب راهنما فرستاده است که این حقیقت در اصل «نبوّت» بیان می‌شود.`
+      },
+      {
+        id: `q9`,
+        type: `mcq`,
+        difficulty: `hard`,
+        topic: `barriers`,
+        ayahKey: `ibrahim22`,
+        title: `پاسخ شیطان در دادگاه قیامت`,
+        prompt: `بر اساس آیه ۲۲ سوره ابراهیم، شیطان در روز قیامت مسئولیت گمراهی پیروانش را چگونه رد می‌کند؟`,
+        options: [
+          `اعلام می‌کند که بر آنان تسلط و اجباری نداشته و فقط دعوتشان کرده و خودشان پذیرفته‌اند`,
+          `ادعا می‌کند که خداوند از ابتدا او را با سرشت پلید برای گمراهی خلق کرده است`,
+          `وعده می‌دهد که در آخرت برای جبران خطاهای آنان شفاعت خواهد کرد`,
+          `می‌گوید تنها کسانی را فریب داده که از وجود نعمت‌های الهی بی‌خبر بوده‌اند`
+        ],
+        correctIndex: 0,
+        explanation: `شیطان در روز قیامت به فریب‌خوردگان می‌گوید: «من بر شما تسلطی نداشتم؛ فقط شما را به گناه دعوت کردم. این خودتان بودید که دعوت مرا پذیرفتید. امروز خود را سرزنش کنید نه مرا.» این آیه نشان می‌دهد شیطان مانع اختیار و اراده انسان نیست.`
+      },
+
+      // ---------------- TRUE / FALSE (8) ----------------
+      {
+        id: `q10`,
+        type: `tf`,
+        difficulty: `easy`,
+        topic: `capitals`,
+        ayahKey: `qiyamat2`,
+        title: `عملکرد نفس لوّامه`,
+        prompt: `درست یا نادرست: عامل درونی «نفس لوّامه» پیش از انجام هر کار، انسان را به لذت‌های حیوانی دعوت می‌کند و پس از گناه او را به فراموشی می‌کشاند.`,
+        correctBool: false,
+        explanation: `نادرست است. ویژگی یادشده مربوط به «نفس امّاره» است. «نفس لوّامه» (نفس سرزنشگر که در آیه ۲ سوره قیامت به آن سوگند خورده شده) در مقابل گناه و زشتی واکنش نشان می‌دهد و اگر انسان به گناه آلوده شود، خود را سرزنش و ملامت می‌کند و در اندیشهٔ جبران برمی‌آید.`
+      },
+      {
+        id: `q11`,
+        type: `tf`,
+        difficulty: `easy`,
+        topic: `proportion`,
+        title: `مقایسه غذا خوردن انسان و حیوان`,
+        prompt: `درست یا نادرست: ابداع هزاران نوع غذا توسط انسان در طول تاریخ، نشانهٔ برتری واقعی انسان بر حیوان و تحقق هدف آفرینش اوست.`,
+        correctBool: false,
+        explanation: `نادرست است. طبق متن درس، حیوان و انسان هر دو نیاز به غذا دارند با این تفاوت که روش غذا خوردن انسان صدها آسیب به طبیعت زده است! اگر دغدغهٔ انسان فقط بهتر زندگی کردن به معنای مادی و بدنی آن باشد، مسلماً از حیوان پایین‌تر است؛ برتری انسان در «بُعد روحی و انسانی» اوست.`
+      },
+      {
+        id: `q12`,
+        type: `tf`,
+        difficulty: `easy`,
+        topic: `barriers`,
+        title: `نخستین سرشت آفرینش شیطان`,
+        prompt: `درست یا نادرست: خداوند از همان ابتدا شیطان را با درونی پلید و به عنوان موجودی گمراه‌کننده نیافرید، بلکه او با غرور و سرپیچی از فرمان سجده بر آدم این راه را برگزید.`,
+        correctBool: true,
+        explanation: `درست است. در بخش «پاسخ سؤالات شما» آمده است: خداوند شیطان را مانند سایر مخلوقات برای عبادت آفرید و او هزاران سال هم‌نشین فرشتگان بود، اما عبادت‌هایش نوعی غرور در وی ایجاد کرد که برابر فرمان خدا ایستاد و رانده شد (همانند فرعون که با اختیار خود ستمگر شد).`
+      },
+      {
+        id: `q13`,
+        type: `tf`,
+        difficulty: `medium`,
+        topic: `hadith`,
+        title: `حدیث امام علی (ع) درباره خطرناک‌ترین دشمن`,
+        prompt: `درست یا نادرست: امیرالمؤمنین علی (ع) خطرناک‌ترین و دشمن‌ترین دشمن انسان را «شیطان بیرونی» معرفی کرده است، نه نفس درونی انسان.`,
+        correctBool: false,
+        explanation: `نادرست است. امام علی (ع) دربارهٔ نفس امّاره می‌فرماید: «أعدیٰ عدوّک نفسک التّی بین جنبیک»؛ یعنی دشمن‌ترین دشمن تو، همان نفسی است که در درون توست.`
+      },
+      {
+        id: `q14`,
+        type: `tf`,
+        difficulty: `medium`,
+        topic: `proportion`,
+        title: `آسایش حیوانات در خوردن و خوابیدن`,
+        prompt: `درست یا نادرست: اگر بنا بر خوردن و خوابیدن و راحت‌طلبی بدنی باشد، حیوانات از انسان خوش‌تر زندگی می‌کنند، زیرا نه عقل دوراندیش دارند و نه وجدان سرزنشگر.`,
+        correctBool: true,
+        explanation: `درست است. متن کتاب درسی تصریح می‌کند: عقل با دوراندیشی ما را از خوشی‌های زودگذر منع می‌کند و وجدان با محکمه‌اش ما را از راحت‌طلبی‌های حیوانی بازمی‌دارد؛ اما حیوانات نه عقل دارند که مانع آنان باشد و نه وجدانی که گاه و بیگاه سرزنششان کند.`
+      },
+      {
+        id: `q15`,
+        type: `tf`,
+        difficulty: `medium`,
+        topic: `verses`,
+        ayahKey: `baqarah168`,
+        title: `بهره‌مندی حلال از نعمت‌های زمین`,
+        prompt: `درست یا نادرست: آیه ۱۶۸ سوره بقره انسان را از استفاده از نعمت‌های مادی زمین منع کرده تا تنها به امور عبادی بپردازد.`,
+        correctBool: false,
+        explanation: `نادرست است. آیه ۱۶۸ سوره بقره می‌فرماید: «كُلُوا مِمَّا فِي الْأَرْضِ حَلَالًا طَيِّبًا وَلَا تَتَّبِعُوا خُطُوَاتِ الشَّيْطَانِ»؛ یعنی از نعمت‌های حلال و پاکیزهٔ زمین بخورید و بهره ببرید، اما پیرو گام‌های شیطان (اسراف، حرام و گناه) نباشید.`
+      },
+      {
+        id: `q16`,
+        type: `tf`,
+        difficulty: `hard`,
+        topic: `barriers`,
+        title: `حجت شیطان برای تغییر روش عبادت`,
+        prompt: `درست یا نادرست: سخن کسانی که می‌گویند «من نماز نمی‌خوانم اما به مردم ظلم نمی‌کنم و همین کافی است»، شباهت دقیقی به منطق شیطان در ماجرای سجده بر آدم دارد.`,
+        correctBool: true,
+        explanation: `درست است. شیطان هم هنگام سرپیچی از سجده بر حضرت آدم گفت: «اگر مرا معاف داری تو را عبادتی خواهم کرد که هیچ‌کس نکرده باشد» و خداوند در پاسخش فرمود: «می‌خواهم آن‌گونه عبادت شوم که خود می‌خواهم، نه آن‌گونه که تو می‌خواهی.»`
+      },
+      {
+        id: `q17`,
+        type: `tf`,
+        difficulty: `hard`,
+        topic: `capitals`,
+        title: `همگام بودن همه سرمایه‌ها با هدف کمال`,
+        prompt: `درست یا نادرست: وجود قدرت فکری عظیم در انسان (برای کشف دانش، اخلاق و معنویت) نشان می‌دهد که هر موجودی متناسب با سرمایه‌هایش دارای هدفی هم‌سنگ است.`,
+        correctBool: true,
+        explanation: `درست است. در بخش «تناسب میان سرمایه‌ها و هدف زندگی» می‌خوانیم: نمی‌شود خداوند سرمایهٔ بزرگی به مخلوقی بدهد ولی هدف کوچکی برای او تعریف کند. پس هدف ما باید به وسعت سرمایه‌هایمان باشد.`
+      },
+
+      // ---------------- MATCHING / PAIRING (4) ----------------
+      {
+        id: `q18`,
+        type: `matching`,
+        difficulty: `easy`,
+        topic: `verses`,
+        title: `جفت‌کردنی ۱: پیوند آیات قرآنی با سرمایه‌های درونی انسان`,
+        prompt: `هر آیه شریفه در ستون راست را به سرمایه یا مفهوم درونی متناظر آن در ستون چپ متصل کنید.`,
+        pairs: [
+          { id: `p1`, left: `آیات ۱۹۰ و ۱۹۱ سوره آل‌عمران`, right: `قوهٔ عقل و تفکر در آفرینش` },
+          { id: `p2`, left: `آیه ۳ سوره انسان`, right: `اراده و اختیار در گزینش راه` },
+          { id: `p3`, left: `آیات ۷ و ۸ سوره شمس`, right: `الهام تقوا و فجور (وجدان اخلاقی)` },
+          { id: `p4`, left: `آیه ۲ سوره قیامت`, right: `نفس لوّامه (ملامت‌کننده پس از گناه)` }
+        ],
+        explanation: `قرآن کریم برای هر یک از سرمایه‌های وجودی انسان نشانه و سند دقیقی بیان کرده است: تفکر خردمندان در آل‌عمران، انتخاب شکر یا کفر در سوره انسان، الهام نیکی و بدی در سوره شمس و سوگند به نفس سرزنشگر در سوره قیامت.`
+      },
+      {
+        id: `q19`,
+        type: `matching`,
+        difficulty: `medium`,
+        topic: `capitals`,
+        title: `جفت‌کردنی ۲: سرمایه‌ها و موانع در برابر کارکرد دقیق آن‌ها`,
+        prompt: `هر مفهوم در ستون راست را به توصیف دقیق نقش آن در ستون چپ وصل کنید.`,
+        pairs: [
+          { id: `p1`, left: `فطرت خداجویی (سوره روم ۳۰)`, right: `درک و احساس محبت خداوند در دل` },
+          { id: `p2`, left: `نفس لوّامه`, right: `واکنش سرزنشگرانه و میل به جبران گناه` },
+          { id: `p3`, left: `نفس امّاره به بدی`, right: `دعوت شدید به لذت‌های حیوانی به هر قیمت` },
+          { id: `p4`, left: `شیطان (مانع بیرونی)`, right: `وسوسه و دعوت بدون تسلط و اجبار` },
+          { id: `p5`, left: `راهنمایان الهی`, right: `اصل نبوت و کتاب راهنما برای سعادت` }
+        ],
+        explanation: `شناخت دقیق تفاوت بین سرمایه‌های کمال‌بخش (فطرت، نفس لوّامه و راهنمایان الهی) و موانع راه (نفس امّاره و وسوسه شیطان) اساس خودشناسی در درس دوم است.`
+      },
+      {
+        id: `q20`,
+        type: `matching`,
+        difficulty: `hard`,
+        topic: `hadith`,
+        title: `جفت‌کردنی ۳: تطبیق سخنان نورانی و اشعار درس با گوینده و منبع`,
+        prompt: `هر عبارت یا بیت شعر در ستون راست را به گوینده یا اثر مرتبط در ستون چپ متصل کنید.`,
+        pairs: [
+          { id: `p1`, left: `«هیچ چیزی را ندیدم مگر آنکه خدا را قبل و بعد و با آن دیدم»`, right: `امام علی (ع) — علم‌الیقین` },
+          { id: `p2`, left: `«دوست نزدیک‌تر از من به من است / وین عجب‌تر که من از وی دورم»`, right: `سعدی — گلستان` },
+          { id: `p3`, left: `«ای کمان و تیرها برساخته / گنج نزدیک و تو دور انداخته»`, right: `مولوی — مثنوی معنوی` },
+          { id: `p4`, left: `«دشمن‌ترین دشمن تو، همان نفسی است که در درون توست»`, right: `امام علی (ع) — المحجة البیضاء` }
+        ],
+        explanation: `هر چهار عبارت از ستون‌های کلیدی درس دوم هستند: حدیث رویت حضور خدا در همه چیز (فیض کاشانی)، ابیات سعدی در باب قرب خدا با وجود غفلت انسان، بیت مولوی دربارهٔ بی‌تفاوتی نسبت به سرمایهٔ نزدیک عقل و نفس، و حدیث هشدار دربارهٔ نفس امّاره.`
+      },
+      {
+        id: `q21`,
+        type: `matching`,
+        difficulty: `hard`,
+        topic: `proportion`,
+        title: `جفت‌کردنی ۴: مقایسه ابزارها و رفتار انسان در برابر موجودات دیگر`,
+        prompt: `هر ویژگی یا ابزار وجودی در ستون راست را به اثر یا نتیجهٔ متناسب با آن در ستون چپ وصل کنید.`,
+        pairs: [
+          { id: `p1`, left: `عقل دوراندیش`, right: `بازداشتن انسان از خوشی‌های زودگذر` },
+          { id: `p2`, left: `محکمهٔ وجدان`, right: `مانع شدن از راحت‌طلبی‌های حیوانی` },
+          { id: `p3`, left: `بُعد روحی و انسانی`, right: `فهم مفاهیمی چون آزادگی، عدالت و شجاعت` },
+          { id: `p4`, left: `تکبر در برابر فرمان خدا`, right: `علت سقوط شیطان از مقام هم‌نشینی فرشتگان` }
+        ],
+        explanation: `در بخش تناسب میان سرمایه‌ها و هدف زندگی، عقل با دوراندیشی و وجدان با محکمهٔ خود ضامن رشد بُعد روحی انسان‌اند، در حالی که تکبر عامل سقوط ابلیس بود.`
+      },
+
+      // ---------------- RIDDLE / PUZZLE (5) ----------------
+      {
+        id: `q22`,
+        type: `riddle`,
+        difficulty: `easy`,
+        topic: `capitals`,
+        title: `معمای ۱: قاضی بیدار درونی`,
+        prompt: `با خواندن سرنخ‌های زیر حدس بزنید این سرمایهٔ درونی انسان چیست:`,
+        clues: [
+          `سرنخ ۱: من یک دادگاه پنهان در درون تو هستم که نیاز به قاضی بیرونی ندارم.`,
+          `سرنخ ۲: وقتی صداقت و عدالت می‌بینی به تو احساس عزت می‌دهم و وقتی ظلم و ریا می‌بینی آزرده‌ات می‌کنم.`,
+          `سرنخ ۳: نام من در سوره قیامت با سوگند خدا همراه شده و در لحظه پس از گناه، تو را ملامت می‌کنم تا جبران کنی.`
+        ],
+        options: [
+          `نفس لوّامه (نفس سرزنشگر)`,
+          `نفس امّاره به بدی`,
+          `وسوسهٔ شیطان`,
+          `اراده و اختیار آزاد`
+        ],
+        correctIndex: 0,
+        explanation: `این قاضی بیدار «نفس لوّامه» است؛ عاملی درونی که در برابر گناه واکنش نشان می‌دهد و انسان را ملامت می‌کند تا به سوی جبران و اصلاح بازگردد (سوره قیامت، آیه ۲).`
+      },
+      {
+        id: `q23`,
+        type: `riddle`,
+        difficulty: `medium`,
+        topic: `barriers`,
+        title: `معمای ۲: فریبکار بی‌قدرت`,
+        prompt: `با کمک سرنخ‌ها، این مانع رشد انسان را شناسایی کنید:`,
+        clues: [
+          `سرنخ ۱: من از ابتدا دشمن و پلید آفریده نشده بودم و هزاران سال در جمع فرشتگان عبادت می‌کردم.`,
+          `سرنخ ۲: غرور ناشی از عبادت باعث شد از یک فرمان سجده سرپیچی کنم و رانده شوم.`,
+          `سرنخ ۳: در روز قیامت اقرار می‌کنم که هیچ تسلطی بر شما نداشتم و فقط دعوتتان کردم.`
+        ],
+        options: [
+          `ابلیس (شیطان)`,
+          `نفس لوّامه`,
+          `فطرت خداجویی`,
+          `قوهٔ تعقل`
+        ],
+        correctIndex: 0,
+        explanation: `این توصیف دقیقاً مربوط به «شیطان» است. او با اختیار و غرور خود رانده شد و تنها سلاحش وسوسه و دعوت است، نه اجبار (سوره ابراهیم، آیه ۲۲).`
+      },
+      {
+        id: `q24`,
+        type: `riddle`,
+        difficulty: `medium`,
+        topic: `hadith`,
+        title: `معمای ۳: گنج فراموش‌شده`,
+        prompt: `با بررسی سرنخ‌های زیر، موضوع این معما در درس دوم را پیدا کنید:`,
+        clues: [
+          `سرنخ ۱: سعدی در گلستان دربارهٔ من می‌گوید که با وجود نزدیکی، انسان به خطا می‌پندارد از او دور است.`,
+          `سرنخ ۲: در سوره روم آیه ۳۰ از من به عنوان سرشت تغییرناپذیر آفرینش نام برده شده است.`,
+          `سرنخ ۳: امیرالمؤمنین (ع) فرمود هیچ چیزی را ندید مگر آنکه این حقیقت را قبل، بعد و همراه آن دید.`
+        ],
+        options: [
+          `فطرت خداجویی و حضور خدا در جان و جهان`,
+          `نفس امّاره در طلب لذت‌های بدنی`,
+          `قوهٔ عقل در کشف دانش آشپزی`,
+          `مقایسه رشد گیاهان و حیوانات`
+        ],
+        correctIndex: 0,
+        explanation: `فطرت خداجویی سرشتی است که خداوند در همهٔ انسان‌ها قرار داده تا در خود و جهان خدا را بیابند و محبتش را حس کنند. غفلت‌ها سبب دوری ظاهری می‌شود، اما به گفته سعدی: «او در کنار من و من مهجورم».`
+      },
+      {
+        id: `q25`,
+        type: `riddle`,
+        difficulty: `hard`,
+        topic: `verses`,
+        ayahKey: `imran190`,
+        title: `معمای ۴: نشانهٔ خردمندان در آفرینش`,
+        prompt: `با توجه به آیات ۱۹۰ و ۱۹۱ سوره آل‌عمران و سرنخ‌های زیر، مقصود نهایی این گروه از انسان‌ها چیست؟`,
+        clues: [
+          `سرنخ ۱: این گروه در سه حالت ایستاده، نشسته و خوابیده بر پهلو از یاد حقیقت غافل نمی‌شوند.`,
+          `سرنخ ۲: آنان رفت‌وآمد شب و روز را صرفاً یک پدیده فیزیکی عادی نمی‌بینند، بلکه «آیه» می‌دانند.`,
+          `سرنخ ۳: نتیجهٔ تفکر آنان یک اقرار است («بیهوده نیافریده‌ای») و یک پناه‌خواهی از فرجام آتش.`
+        ],
+        options: [
+          `اولی‌الألباب (خردمندانی که ذکر و تفکر را با هم ترکیب می‌کنند)`,
+          `کسانی که بدون اندیشه تنها از نیاکان خود پیروی می‌کنند`,
+          `افرادی که تنها در حد رفع نیازهای حیوانی تلاش می‌کنند`,
+          `کسانی که روش عبادت دلخواه خود را جایگزین فرمان خدا می‌کنند`
+        ],
+        correctIndex: 0,
+        explanation: `در سوره آل‌عمران آیات ۱۹۰ و ۱۹۱، «اولی‌الألباب» (خردمندان واقعی) کسانی‌اند که یاد خدا (ذکر) و تفکر در آفرینش را پیوند می‌دهند و به هدفمندی جهان ایمان می‌آورند.`
+      },
+      {
+        id: `q26`,
+        type: `riddle`,
+        difficulty: `hard`,
+        topic: `barriers`,
+        title: `معمای ۵: خطرناک‌تر از دشمن بیرونی`,
+        prompt: `سرنخ‌ها به چه مفهومی اشاره دارند؟`,
+        clues: [
+          `سرنخ ۱: امام علی (ع) در کتاب المحجة البیضاء مرا «دشمن‌ترین دشمن» انسان نامیده‌اند.`,
+          `سرنخ ۲: حضرت یوسف (ع) در برابر پادشاه مصر اقرار کرد که من به شدّت انسان را به بدی فرمان می‌دهم.`,
+          `سرنخ ۳: من بیرون از وجود تو نیستم؛ بلکه در درون تو هستم و تنها به دنبال لذت حیوانی به هر قیمتی می‌روم.`
+        ],
+        options: [
+          `نفس امّاره به بدی`,
+          `عقل دوراندیش`,
+          `نفس لوّامه`,
+          `فطرت پاکی`
+        ],
+        correctIndex: 0,
+        explanation: `«نفس امّاره به بدی» مانع اول و درونی انسان است که توجهش صرفاً به بُعد حیوانی است و برای لذت مادی حاضر است به ظلم و گناه آلوده شود.`
+      },
+
+      // ---------------- CONCEPTUAL (6) ----------------
+      {
+        id: `q27`,
+        type: `conceptual`,
+        difficulty: `easy`,
+        topic: `proportion`,
+        title: `تحلیل تناسب سرمایه‌ها با هدف نهایی`,
+        prompt: `اگر کسی فقط به خوردن، خوابیدن و لذت‌های مادی قانع شود، از نگاه درس دوم چه ناهماهنگی بزرگی رخ داده است؟`,
+        options: [
+          `سرمایه‌های عظیم فکری، وجدانی و معنوی برای هدفی کوچک و حیوانی به کار گرفته شده و هدر رفته است`,
+          `انسان توانسته است بهتر از حیوانات به هدف نهایی آفرینش خود دست یابد`,
+          `انسان با این کار توانسته است آسیب کمتری به طبیعت نسبت به حیوانات وارد کند`,
+          `عقل و وجدان در این حالت به بیشترین درجهٔ شکوفایی خود می‌رسند`
+        ],
+        correctIndex: 0,
+        explanation: `در بخش «تناسب میان سرمایه‌ها و هدف زندگی» می‌خوانیم که خداوند سرمایهٔ عظیمی چون عقل، ابداع دانش، اخلاق و معنویت را برای هدفی کوچک به انسان نداده است؛ پس قانع شدن به سطح حیوانی به معنای فروکاستن خود به پایین‌تر از حیوان است.`
+      },
+      {
+        id: `q28`,
+        type: `conceptual`,
+        difficulty: `easy`,
+        topic: `capitals`,
+        title: `تمایز وجدان اخلاقی و نفس لوّامه`,
+        prompt: `تفاوت مفهومی میان سرمایهٔ «الهام تقوا و فجور» (سوره شمس) و «نفس لوّامه» (سوره قیامت) در چیست؟`,
+        options: [
+          `الهام تقوا و فجور قوهٔ تشخیص و گرایش به خیر و بیزاری از بدی است، اما نفس لوّامه واکنش سرزنشگرانه پس از آلوده شدن به گناه است`,
+          `الهام تقوا و فجور پس از مرگ فعال می‌شود، اما نفس لوّامه فقط در دوران کودکی عمل می‌کند`,
+          `هر دو دقیقاً به معنای اطاعت از وسوسه شیطان در برابر لذت‌های دنیایی هستند`,
+          `الهام تقوا مختص پیامبران است، اما نفس لوّامه فقط در کافران دیده می‌شود`
+        ],
+        correctIndex: 0,
+        explanation: `بر اساس متن درس، سرمایهٔ چهارم شناخت ذاتی خیر و نیکی (صداقت، عدالت) و بیزاری از زشتی (دورویی، ظلم) است؛ اما سرمایهٔ پنجم (نفس لوّامه) هنگامی وارد عمل می‌شود که انسان به گناه آلوده شود و او را ملامت کند تا در اندیشهٔ جبران برآید.`
+      },
+      {
+        id: `q29`,
+        type: `conceptual`,
+        difficulty: `medium`,
+        topic: `barriers`,
+        title: `رابطه نفس امّاره و شیطان در فریب انسان`,
+        prompt: `چرا می‌توان گفت نفس امّاره زمینهٔ اثرگذاری وسوسه‌های شیطان را فراهم می‌کند؟`,
+        options: [
+          `زیرا نفس امّاره به دنبال لذت‌های حیوانی به هر قیمتی است و شیطان نیز با دعوت و وسوسه، همین گرایش را تحریک می‌کند تا انسان دعوتش را بپذیرد`,
+          `زیرا نفس امّاره بر شیطان تسلط دارد و او را وادار به وسوسه‌گری می‌کند`,
+          `زیرا هر دو مانع توسط خداوند برای سلب اختیار کامل انسان طراحی شده‌اند`,
+          `زیرا نفس امّاره در بیرون از بدن انسان قرار دارد و از طریق شیطان وارد بدن می‌شود`
+        ],
+        correctIndex: 0,
+        explanation: `نفس امّاره مانع درونی و شیطان مانع بیرونی است. شیطان قدرت اجبار ندارد و فقط دعوت می‌کند؛ اما وقتی نفس امّاره در درون انسان سرکش باشد و به دنبال لذت‌طلبی بی‌مرز برود، انسان به دعوت شیطان پاسخ مثبت می‌دهد.`
+      },
+      {
+        id: `q30`,
+        type: `conceptual`,
+        difficulty: `medium`,
+        topic: `proportion`,
+        title: `چرایی عدم وجود عقل در رفتار حیوانات`,
+        prompt: `وقتی می‌گوییم «اگر بنا بر خوردن و خوابیدن باشد، حیوانات از ما خوش‌تر زندگی می‌کنند»، این جمله چه حقیقتی را ثابت می‌کند؟`,
+        options: [
+          `اینکه وجود عقل دوراندیش و وجدان بازدارنده در انسان، نشان‌دهندهٔ مأموریتی فراتر از زندگی مادی و حیوانی است`,
+          `اینکه انسان باید برای آرامش بیشتر، عقل و وجدان خود را سرکوب کند`,
+          `اینکه حیوانات در نظام خلقت جایگاه والاتری از انسان دارند`,
+          `اینکه تنوع آشپزی انسان بر برتری معنوی او دلالت دارد`
+        ],
+        correctIndex: 0,
+        explanation: `عقل با دوراندیشی ما را از خوشی‌های زودگذر منع می‌کند و وجدان از راحت‌طلبی حیوانی بازمی‌دارد. اگر هدف انسان صرفاً زیست بدنی بود، عقل و وجدان مانع خوش‌گذرانی حیوانی‌اش می‌شدند؛ پس وجود این دو سرمایه گواه هدفی متعالی (تقرب الهی و شکوفایی بُعد روحی) است.`
+      },
+      {
+        id: `q31`,
+        type: `conceptual`,
+        difficulty: `hard`,
+        topic: `barriers`,
+        title: `پاسخ به شبهه «عبادت به سلیقه شخصی»`,
+        prompt: `چرا بهانهٔ «من کار خوب انجام می‌دهم و به کسی ظلم نمی‌کنم، پس نیازی به نماز و دستورهای خاص خدا ندارم» از نظر درس دوم نادرست است؟`,
+        options: [
+          `زیرا عبادت واقعی باید مطابق خواست و دستور خود خداوند باشد، نه سلیقهٔ شخصی؛ همان‌طور که شیطان نیز خواست به روش دلخواه خود خدا را عبادت کند و از سجده سرپیچی نمود`,
+          `زیرا کمک به مردم و دستگیری از نیازمندان در اسلام هیچ ارزشی ندارد`,
+          `زیرا خداوند تنها نمازهای شتاب‌زده را می‌پذیرد و اعمال اجتماعی را رد می‌کند`,
+          `زیرا انسان قدرت انتخاب روش زندگی خود را ندارد`
+        ],
+        correctIndex: 0,
+        explanation: `در پاسخ سؤال دوم درس می‌خوانیم که پیش از این، شیطان نیز وقتی از سجده بر آدم سرپیچی کرد پیشنهاد داد عبادتی بی‌نظیر اما مطابق میل خود انجام دهد؛ خداوند فرمود: «می‌خواهم آن‌گونه عبادت شوم که خود می‌خواهم، نه آن‌گونه که تو می‌خواهی.»`
+      },
+      {
+        id: `q32`,
+        type: `conceptual`,
+        difficulty: `hard`,
+        topic: `verses`,
+        ayahKey: `imran190`,
+        title: `پیوند ذکر و تفکر در اولی‌الألباب`,
+        prompt: `با تحلیل آیات ۱۹۰ و ۱۹۱ سوره آل‌عمران، چرا خداوند برای خردمندان هم صفت «یاد خدا در همه حال» و هم صفت «تفکر در خلقت» را کنار یکدیگر آورده است؟`,
+        options: [
+          `زیرا تفکر در نظم هستی بدون یاد خدا به مقصد نمی‌رسد و یاد خدا نیز با اندیشه در نشانه‌های خلقت به یقین و پناه‌خواهی از آتش می‌انجامد`,
+          `زیرا یاد خدا مختص حالت خوابیده و تفکر مختص حالت ایستاده است`,
+          `زیرا انسان بدون تفکر نمی‌تواند نماز روزانه خود را اقامه کند`,
+          `زیرا این دو ویژگی هیچ ارتباطی با شناخت هدف زندگی ندارند`
+        ],
+        correctIndex: 0,
+        explanation: `در آیه ۱۹۱ آل‌عمران، ویژگی خردمندان ترکیب جدایی‌ناپذیر «ذکر دائمی خدا» و «تفکر در آفرینش آسمان‌ها و زمین» است که ثمرهٔ آن پی بردن به حقانیت و بی‌بیهودگی خلقت («ربنا ما خلقت هذا باطلاً») است.`
+      },
+
+      // ---------------- DESCRIPTIVE (5) ----------------
+      {
+        id: `q33`,
+        type: `descriptive`,
+        difficulty: `easy`,
+        topic: `capitals`,
+        title: `تشریحی ۱: شش سرمایهٔ انسان در مسیر پرواز`,
+        prompt: `سرمایه‌های شش‌گانه‌ای که خداوند برای حرکت انسان به سوی تقرب قرار داده است را نام ببرید و نقش دو مورد از آن‌ها را به اختصار توضیح دهید.`,
+        keywords: [`عقل`, `اراده`, `اختیار`, `فطرت`, `خدا`, `وجدان`, `تقوا`, `فجور`, `نفس لوامه`, `سرزنش`, `پیامبر`, `راهنما`, `کتاب`],
+        rubricItems: [
+          `اشاره به قوه عقل و اندیشه و اراده و اختیار`,
+          `اشاره به فطرت خداجویی و الهام تقوا و فجور (وجدان)`,
+          `اشاره به نفس لوّامه (سرزنشگر) و راهنمایان الهی همراه با کتاب راهنما`,
+          `توضیح نقش درست دست‌کم دو سرمایه`
+        ],
+        modelAnswer: `سرمایه‌های شش‌گانه انسان عبارت‌اند از: ۱) عقل و نیروی تفکر برای تشخیص حق از باطل و دوری از جهل؛ ۲) اراده و اختیار برای گزینش آزادانهٔ راه رستگاری یا شقاوت؛ ۳) فطرت خداجویی و محبت الهی در دل؛ ۴) وجدان اخلاقی (شناخت خیر و نیکی و بیزاری از زشتی)؛ ۵) نفس لوّامه یا سرزنشگر در برابر گناه؛ ۶) راهنمایان الهی (پیامبران) همراه با کتاب راهنما (اصل نبوّت).`
+      },
+      {
+        id: `q34`,
+        type: `descriptive`,
+        difficulty: `medium`,
+        topic: `proportion`,
+        title: `تشریحی ۲: پاسخ به پرسش «اندیشه و تحقیق» کتاب درباره عقل`,
+        prompt: `با اینکه همهٔ انسان‌ها دارای قوهٔ عقل هستند، چرا همه عاقلانه رفتار نمی‌کنند؟ (بر اساس مفاهیم سرمایه‌ها و موانع درس دوم تحلیل کنید.)`,
+        keywords: [`اختیار`, `اراده`, `نفس اماره`, `شیطان`, `وسوسه`, `غفلت`, `لذت`, `رشد`, `تبعیت`, `تقوا`],
+        rubricItems: [
+          `اشاره به نقش اختیار و اراده انسان در استفاده یا عدم استفاده از عقل`,
+          `اشاره به تسلط نفس امّاره و دنبال کردن لذت‌های زودگذر حیوانی`,
+          `اشاره به پیروی از وسوسه‌های شیطان یا غفلت از خودشناسی`
+        ],
+        modelAnswer: `داشتن سرمایهٔ عقل به تنهایی کافی نیست؛ زیرا: ۱) انسان دارای اختیار است و می‌تواند از عقل خود بهره ببرد یا آن را نادیده بگیرد؛ ۲) موانع درونی و بیرونی یعنی «نفس امّاره» (که انسان را به لذت‌های حیوانی و زودگذر فرا می‌خواند) و «وسوسه‌های شیطان» و نیز غفلت‌ها و پیروی کورکورانه، مانع شنیدن ندای عقل دوراندیش می‌شوند.`
+      },
+      {
+        id: `q35`,
+        type: `descriptive`,
+        difficulty: `medium`,
+        topic: `proportion`,
+        title: `تشریحی ۳: راه‌های رشد و شکوفایی عقل`,
+        prompt: `برای رشد عقل و رسیدن به صفت «عاقل» چه پیشنهادهایی بر پایهٔ آیات و آموزه‌های درس دوم دارید؟`,
+        keywords: [`تفکر`, `آفرینش`, `یاد خدا`, `قرآن`, `نفس اماره`, `مخالفت`, `پرهیز`, `مشورت`, `دانش`, `گناه`],
+        rubricItems: [
+          `تفکر در آفرینش آسمان‌ها و زمین و پیوند آن با یاد خدا (آل‌عمران ۱۹۱)`,
+          `پرهیز از پیروی از گام‌های شیطان و کنترل هوای نفس امّاره`,
+          `بهره‌گیری از کتاب راهنما و راهنمایان الهی و کسب علم و خودشناسی`
+        ],
+        modelAnswer: `برای رشد عقل می‌توانیم: ۱) در آفرینش آسمان‌ها و زمین و هدفمندی هستی تفکر کنیم و یاد خدا را در همه حال حفظ نماییم (آیات ۱۹۰-۱۹۱ آل‌عمران)؛ ۲) بر هوای نفس امّاره و لذت‌های زودگذر غلبه کنیم تا عقل مجال قضاوت درست بیابد؛ ۳) از تعصب و تقلید کورکورانه دوری کنیم (بقره ۱۷۰-۱۷۱) و از تعالیم پیامبران و کتاب الهی برای پرورش اندیشه کمک بگیریم.`
+      },
+      {
+        id: `q36`,
+        type: `descriptive`,
+        difficulty: `hard`,
+        topic: `barriers`,
+        title: `تشریحی ۴: چرایی آفرینش شیطان و عدم سلب اختیار انسان`,
+        prompt: `پاسخ درس دوم به این پرسش که «چرا خدا شیطان را آفرید تا انسان‌ها را گمراه کند؟» چیست؟ دو محور اصلی پاسخ را بنویسید.`,
+        keywords: [`شیطان نیافرید`, `عبادت`, `غرور`, `سجده`, `اختیار`, `فرعون`, `اجبار`, `دعوت`, `وسوسه`],
+        rubricItems: [
+          `محور اول: خدا شیطان را شیطان نیافرید، بلکه با اختیار و غرور خود پس از عبادت زیاد، از فرمان سجده سرپیچی کرد (مثل فرعون)`,
+          `محور دوم: شیطان کسی را مجبور به گناه نمی‌کند و فقط دعوت و وسوسه می‌کند و انسان می‌تواند در برابرش بایستد`
+        ],
+        modelAnswer: `پاسخ دو محور اساسی دارد: اولاً خداوند شیطان را از ابتدا پلید و شیطان نیافرید، بلکه مانند دیگر مخلوقات برای عبادت خلق کرد؛ او با عبادت بسیار به مقام فرشتگان رسید اما غرور موجب شد برابر فرمان سجده بر آدم بایستد و با اختیار خود راه انحراف را برگزیند (همانند فرعون). ثانیاً شیطان هیچ‌کس را مجبور به گناه نمی‌کند، بلکه فقط دعوت و وسوسه می‌نماید و انسان با ارادهٔ خود می‌تواند در برابرش ایستادگی کند.`
+      },
+      {
+        id: `q37`,
+        type: `descriptive`,
+        difficulty: `hard`,
+        topic: `proportion`,
+        title: `تشریحی ۵: رابطه سرمایه‌ها و هدف زندگی با بُعد روحی انسان`,
+        prompt: `چه رابطه‌ای میان «توانایی‌ها و سرمایه‌های انسان» و «هدف زندگی» وجود دارد و بُعد روحی چگونه انسان را از حیوان متمایز می‌سازد؟`,
+        keywords: [`تناسب`, `بزرگ`, `وسعت`, `تقرب`, `روحی`, `آزادگی`, `عدالت`, `شجاعت`, `عقل`, `وجدان`],
+        rubricItems: [
+          `بیان اصل تناسب میان سرمایه و هدف (سرمایه بزرگ برای هدف بزرگ)`,
+          `اشاره به اینکه هدف انسان باید به وسعت سرمایه‌هایش یعنی تقرب به خدا باشد`,
+          `توضیح تمایز بُعد روحی: درک آزادگی، عدالت و شجاعت و هدایت عقل و وجدان`
+        ],
+        modelAnswer: `میزان سرمایه‌ها و توانایی‌های هر موجودی با هدف او متناسب است؛ خداوند حکیم قدرت فکری عظیم برای ابداع دانش، هنر، اخلاق و معنویت را برای هدفی در حد خوردن و خوابیدن به انسان نداده است، بلکه هدف ما باید به وسعت سرمایه‌هایمان یعنی «تقرب به خدا» باشد. آنچه انسان را از حیوان متمایز می‌کند بُعد روحی و انسانی است که معنای آزادگی، عدالت و شجاعت را می‌فهمد و با عقل دوراندیش و محکمهٔ وجدان او را از سطح حیوانی فراتر می‌برد.`
+      }
+    ];
+
+    const HONOR_BADGES = [
+      {
+        id: `b_seeker`,
+        title: `طالب خودشناسی`,
+        desc: `ثبت نام کامل و پاسخ درست به نخستین سؤال درس`,
+        icon: `compass`
+      },
+      {
+        id: `b_quran`,
+        title: `تدبّرگر آیات الهی`,
+        desc: `پاسخ درست به دست‌کم ۵ پرسش قرآنی درس دوم`,
+        icon: `book-open`
+      },
+      {
+        id: `b_streak`,
+        title: `تیزبین مفاهیم`,
+        desc: `کسب زنجیره ۵ پاسخ درست متوالی بدون خطا`,
+        icon: `flame`
+      },
+      {
+        id: `b_matcher`,
+        title: `استاد پیوند معارف`,
+        desc: `تکمیل موفق دست‌کم ۲ مرحله بازی جورکردنی`,
+        icon: `puzzle`
+      },
+      {
+        id: `b_warrior`,
+        title: `مبارز با نفس امّاره`,
+        desc: `حل تمام سؤالات محور موانع راه و شیطان`,
+        icon: `shield-check`
+      },
+      {
+        id: `b_flight`,
+        title: `قهرمان قدرت پرواز`,
+        desc: `کسب حداقل ۲۵۰ امتیاز و حل دست‌کم ۲۰ مرحله`,
+        icon: `feather`
+      }
+    ];
+
+    const BENCHMARK_PEERS = [
+      { name: `سطح معیار طلایی (الگو)`, score: 420, solved: 32, badges: 6, level: `پرواز در اوج` },
+      { name: `سطح معیار نقره‌ای (الگو)`, score: 260, solved: 20, badges: 4, level: `متفکر خردمند` },
+      { name: `سطح معیار برنزی (الگو)`, score: 120, solved: 10, badges: 2, level: `رهرو بیدار` }
+    ];
+
+    const ATLAS_CARDS = [
+      {
+        tag: `سرمایه ۱: عقل و اندیشه`,
+        title: `آل‌عمران، ۱۹۰ و ۱۹۱`,
+        body: `نیروی تفکر برای تشخیص راه درست از غلط و رسیدن به حقیقت هدفمندی خلقت. خردمندان (اولی‌الألباب) در همه حال خدا را یاد می‌کنند و در آسمان‌ها و زمین می‌اندیشند.`
+      },
+      {
+        tag: `سرمایه ۲: اراده و اختیار`,
+        title: `انسان، آیه ۳`,
+        body: `خداوند انسان را صاحب اراده و مسئول سرنوشت خویش آفرید و راه رستگاری و شقاوت را نشان داد تا با اختیار خود سپاسگزار یا ناسپاس باشد.`
+      },
+      {
+        tag: `سرمایه ۳: فطرت خداجویی`,
+        title: `روم، آیه ۳۰ + حدیث امام علی (ع) و شعر سعدی`,
+        body: `سرشت تغییرناپذیر خداشناسی در وجود همه انسان‌ها؛ غفلت‌ها ما را از او دور می‌کند اما با بازگشت به خود، محبت او را در دل می‌یابیم.`
+      },
+      {
+        tag: `سرمایه ۴: وجدان اخلاقی`,
+        title: `شمس، آیات ۷ و ۸`,
+        body: `شناخت خیر و نیکی (صداقت، عزت نفس، عدالت) و گرایش به آن و شناخت بدی و زشتی (دورویی، ریا، ظلم) و بیزاری از آن.`
+      },
+      {
+        tag: `سرمایه ۵: نفس لوّامه`,
+        title: `قیامت، آیه ۲`,
+        body: `نفس سرزنشگر که در برابر گناه واکنش نشان می‌دهد و انسان را پس از خطا ملامت می‌کند تا به فکر جبران بیفتد.`
+      },
+      {
+        tag: `سرمایه ۶: راهنمایان الهی`,
+        title: `اصل نبوت و کتاب راهنما`,
+        body: `خداوند انسان را تنها نگذاشته و پیامبران را همراه با کتاب راهنما برای نمایاندن راه سعادت فرستاده است.`
+      },
+      {
+        tag: `موانع رشد انسان`,
+        title: `نفس امّاره (یوسف ۵۳) و شیطان (ابراهیم ۲۲)`,
+        body: `مانع درونی (نفس امّاره) توجهش فقط به لذت حیوانی به هر قیمتی است؛ مانع بیرونی (شیطان) تسلط و اجباری ندارد و فقط وسوسه و دعوت به گناه می‌کند.`
+      },
+      {
+        tag: `تناسب سرمایه و هدف`,
+        title: `تفاوت انسان با گیاه و حیوان + بُعد روحی`,
+        body: `هدف ما باید به وسعت سرمایه‌های عظیم فکری و معنوی ما یعنی «تقرب به خدا» باشد. برتری انسان در بُعد روحی (درک آزادگی، عدالت و شجاعت) است، نه تنوع غذا و زیست مادی.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      studentName: ``,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      totalSeconds: 0,
+      solved: {},       // { qId: { correct: bool, points: number, userAnswerSummary: string } }
+      matchingMistakes: 0,
+      badgesUnlocked: [],
+      filters: { diff: `all`, qtype: `all`, topic: `all` },
+      currentQId: `q1`
+    };
+
+    let appState = cloneState(DEFAULT_STATE);
+    let currentView = `arena`;
+    let timerPaused = false;
+    let questionSeconds = 0;
+    let timerInterval = null;
+    let topicChartInstance = null;
+
+    // Runtime interactive state for active Matching / Riddle
+    let matchingRuntime = {
+      qId: null,
+      selectedLeft: null,
+      matchedIds: [],
+      rightOrder: [],
+      mistakes: 0
+    };
+    let riddleRevealedCount = 1;
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function toPersianDigits(num) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(num).replace(/\d/g, (d) => map[Number(d)]);
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      const mm = m < 10 ? `0` + m : String(m);
+      const ss = s < 10 ? `0` + s : String(s);
+      return toPersianDigits(mm + `:` + ss);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent safe fallback
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = Object.assign(cloneState(DEFAULT_STATE), loaded);
+            if (!appState.solved) appState.solved = {};
+            if (!appState.badgesUnlocked) appState.badgesUnlocked = [];
+            if (!appState.filters) appState.filters = { diff: `all`, qtype: `all`, topic: `all` };
+          }
+        }
+      } catch (err) {
+        // Keep default state
+      }
+
+      const nameInput = document.getElementById(`student-name-input`);
+      const nameFeedback = document.getElementById(`student-name-feedback`);
+      if (nameInput && appState.studentName) {
+        nameInput.value = appState.studentName;
+        if (nameFeedback) {
+          nameFeedback.textContent = `پروفایل دانش‌آموز «${appState.studentName}» فعال و آماده ثبت امتیاز است.`;
+          nameFeedback.classList.add(`is-ok`);
+        }
+      }
+
+      syncFilterChipUI();
+      evaluateBadges();
+      renderKPIs();
+      renderCurrentQuestion();
+      renderAtlas();
+      startTimerLoop();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // 3. PROFILE, TIMER & NAVIGATION HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function saveStudentProfile() {
+      const input = document.getElementById(`student-name-input`);
+      const feedback = document.getElementById(`student-name-feedback`);
+      if (!input || !feedback) return;
+      const val = input.value.trim();
+      if (val.length < 3) {
+        feedback.textContent = `لطفاً نام و نام خانوادگی کامل خود را (حداقل ۳ حرف) وارد کنید.`;
+        feedback.classList.remove(`is-ok`);
+        input.focus();
+        return;
+      }
+      appState.studentName = val;
+      feedback.textContent = `خوش آمدی ${val}! تمام امتیازها و مدال‌ها به نام شما ثبت و ذخیره می‌شود.`;
+      feedback.classList.add(`is-ok`);
+      evaluateBadges();
+      renderKPIs();
+      if (currentView === `report`) renderProgressReport();
+      if (currentView === `badges`) renderBadgesAndLeaderboard();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>برای تأیید بازنشانی دوباره کلیک کنید</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>بازنشانی پیشرفت</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>بازنشانی پیشرفت</span>`;
+      const keepName = appState.studentName;
+      appState = cloneState(DEFAULT_STATE);
+      appState.studentName = keepName;
+      questionSeconds = 0;
+      riddleRevealedCount = 1;
+      matchingRuntime = { qId: null, selectedLeft: null, matchedIds: [], rightOrder: [], mistakes: 0 };
+      syncFilterChipUI();
+      renderKPIs();
+      renderCurrentQuestion();
+      if (currentView === `report`) renderProgressReport();
+      if (currentView === `badges`) renderBadgesAndLeaderboard();
+      persistState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerPaused) return;
+        appState.totalSeconds += 1;
+        questionSeconds += 1;
+        const totalEl = document.getElementById(`kpi-timer`);
+        const qEl = document.getElementById(`q-timer-display`);
+        if (totalEl) totalEl.textContent = formatClock(appState.totalSeconds);
+        if (qEl) qEl.textContent = formatClock(questionSeconds);
+        if (appState.totalSeconds % 15 === 0) {
+          persistState();
+        }
+      }, 1000);
+    }
+
+    function toggleTimerPause() {
+      timerPaused = !timerPaused;
+      const btn = document.getElementById(`timer-toggle-btn`);
+      if (btn) {
+        btn.textContent = timerPaused ? `ادامه زمان` : `توقف زمان`;
+      }
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      const views = [`arena`, `report`, `badges`, `atlas`];
+      views.forEach((v) => {
+        const el = document.getElementById(`view-` + v);
+        if (el) {
+          if (v === viewName) el.classList.remove(`hidden-view`);
+          else el.classList.add(`hidden-view`);
+        }
+      });
+      const tabBtns = document.querySelectorAll(`.nav-tab-btn`);
+      tabBtns.forEach((b) => {
+        if (b.dataset.view === viewName) b.classList.add(`is-active`);
+        else b.classList.remove(`is-active`);
+      });
+
+      if (viewName === `report`) renderProgressReport();
+      if (viewName === `badges`) renderBadgesAndLeaderboard();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 4. FILTERING & QUESTION SELECTION
+    // =========================================================================
+    function getFilteredQuestions() {
+      const f = appState.filters;
+      return QUESTIONS.filter((q) => {
+        if (f.diff !== `all` && q.difficulty !== f.diff) return false;
+        if (f.qtype !== `all` && q.type !== f.qtype) return false;
+        if (f.topic !== `all` && q.topic !== f.topic) return false;
+        return true;
+      });
+    }
+
+    function setDifficultyFilter(diff) {
+      appState.filters.diff = diff;
+      applyFiltersAndRefresh();
+    }
+
+    function setTypeFilter(qtype) {
+      appState.filters.qtype = qtype;
+      applyFiltersAndRefresh();
+    }
+
+    function setTopicFilter(topic) {
+      appState.filters.topic = topic;
+      applyFiltersAndRefresh();
+    }
+
+    function applyFiltersAndRefresh() {
+      syncFilterChipUI();
+      const list = getFilteredQuestions();
+      if (list.length > 0 && !list.some((q) => q.id === appState.currentQId)) {
+        appState.currentQId = list[0].id;
+      }
+      questionSeconds = 0;
+      riddleRevealedCount = 1;
+      switchView(`arena`);
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function syncFilterChipUI() {
+      const f = appState.filters;
+      document.querySelectorAll(`#difficulty-chips .chip-btn`).forEach((btn) => {
+        btn.classList.toggle(`is-selected`, btn.dataset.diff === f.diff);
+      });
+      document.querySelectorAll(`#type-chips .chip-btn`).forEach((btn) => {
+        btn.classList.toggle(`is-selected`, btn.dataset.qtype === f.qtype);
+      });
+      document.querySelectorAll(`#topic-chips .chip-btn`).forEach((btn) => {
+        btn.classList.toggle(`is-selected`, btn.dataset.topic === f.topic);
+      });
+    }
+
+    function navigateQuestion(delta) {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+      const idx = list.findIndex((q) => q.id === appState.currentQId);
+      let nextIdx = idx === -1 ? 0 : idx + delta;
+      if (nextIdx < 0) nextIdx = 0;
+      if (nextIdx >= list.length) nextIdx = list.length - 1;
+      appState.currentQId = list[nextIdx].id;
+      questionSeconds = 0;
+      riddleRevealedCount = 1;
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function jumpToNextUnsolved() {
+      const list = getFilteredQuestions();
+      const target = list.find((q) => !appState.solved[q.id]);
+      if (target) {
+        appState.currentQId = target.id;
+        questionSeconds = 0;
+        riddleRevealedCount = 1;
+        renderCurrentQuestion();
+        persistState();
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERING QUESTION ARENA
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const stage = document.getElementById(`question-stage`);
+      const feedbackBox = document.getElementById(`feedback-container`);
+      if (!stage || !feedbackBox) return;
+
+      const list = getFilteredQuestions();
+      if (list.length === 0) {
+        stage.innerHTML = `
+          <div class="feedback-panel is-info">
+            <div class="feedback-title">پرسشی با این ترکیب فیلتر یافت نشد</div>
+            <p style="margin:0;">این ترکیب از سطح، نوع بازی و محور محتوایی سؤالی ندارد. لطفاً یکی از فیلترها را روی «همه» قرار دهید.</p>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="resetFiltersToAll()">نمایش همه مراحل درس</button>
+            </div>
+          </div>
+        `;
+        feedbackBox.innerHTML = ``;
+        return;
+      }
+
+      let qIdx = list.findIndex((q) => q.id === appState.currentQId);
+      if (qIdx === -1) {
+        qIdx = 0;
+        appState.currentQId = list[0].id;
+      }
+      const q = list[qIdx];
+
+      // Update Arena Top Badges & Progress Bar
+      const cBadge = document.getElementById(`q-counter-badge`);
+      const tBadge = document.getElementById(`q-type-badge`);
+      const dBadge = document.getElementById(`q-diff-badge`);
+      const tpBadge = document.getElementById(`q-topic-badge`);
+      const pFill = document.getElementById(`arena-progress-fill`);
+      const prevBtn = document.getElementById(`prev-q-btn`);
+      const nextBtn = document.getElementById(`next-q-btn`);
+      const jumpBtn = document.getElementById(`next-unsolved-btn`);
+
+      if (cBadge) cBadge.textContent = `مرحله ${toPersianDigits(qIdx + 1)} از ${toPersianDigits(list.length)}`;
+      if (tBadge) tBadge.textContent = TYPE_LABELS[q.type];
+      if (dBadge) dBadge.textContent = `سطح: ${DIFF_LABELS[q.difficulty]}`;
+      if (tpBadge) tpBadge.textContent = `محور: ${TOPIC_LABELS[q.topic]}`;
+
+      const solvedInList = list.filter((item) => Boolean(appState.solved[item.id])).length;
+      const pct = Math.round((solvedInList / list.length) * 100);
+      if (pFill) pFill.style.width = `${pct}%`;
+
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) nextBtn.disabled = qIdx === list.length - 1;
+      if (jumpBtn) jumpBtn.disabled = solvedInList === list.length;
+
+      // Build Quranic Panel if ayahKey exists
+      let html = ``;
+      if (q.ayahKey && QURAN_VERSES[q.ayahKey]) {
+        const v = QURAN_VERSES[q.ayahKey];
+        html += `
+          <div class="quran-panel">
+            <div class="quran-header">
+              <span>آیه مرتبط با پرسش — ${v.ref}</span>
+              <span>متن کامل و ترجمه فارسی</span>
+            </div>
+            <div class="quran-arabic" lang="ar">${v.arabic}</div>
+            <div class="quran-translation"><strong>ترجمه:</strong> ${v.translation}</div>
+          </div>
+        `;
+      }
+
+      const prevRecord = appState.solved[q.id];
+      html += `<h3 class="question-text">${q.title}: ${q.prompt}</h3>`;
+
+      if (q.type === `mcq` || q.type === `conceptual`) {
+        html += `<div class="options-grid">`;
+        const letters = [`الف`, `ب`, `ج`, `د`];
+        q.options.forEach((opt, i) => {
+          let cls = `option-btn`;
+          let disabledAttr = ``;
+          if (prevRecord) {
+            disabledAttr = `disabled`;
+            if (i === q.correctIndex) cls += ` is-correct`;
+            else if (prevRecord.chosenIndex === i) cls += ` is-wrong`;
+          }
+          html += `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="submitChoiceQuestion('${q.id}', ${i})">
+              <span style="display:flex; align-items:center; gap: var(--space-sm);">
+                <span class="option-index">${letters[i]}</span>
+                <span>${opt}</span>
+              </span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === `tf`) {
+        html += `<div class="options-grid two-cols">`;
+        const choices = [
+          { val: true, label: `درست است` },
+          { val: false, label: `نادرست است` }
+        ];
+        choices.forEach((c) => {
+          let cls = `option-btn`;
+          let disabledAttr = ``;
+          if (prevRecord) {
+            disabledAttr = `disabled`;
+            if (c.val === q.correctBool) cls += ` is-correct`;
+            else if (prevRecord.chosenBool === c.val) cls += ` is-wrong`;
+          }
+          html += `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="submitTFQuestion('${q.id}', ${c.val})">
+              <span>${c.label}</span>
+              <i data-lucide="${c.val ? `check` : `x`}" aria-hidden="true"></i>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === `riddle`) {
+        if (prevRecord) riddleRevealedCount = q.clues.length;
+        html += `<div class="riddle-clues">`;
+        for (let c = 0; c < Math.min(riddleRevealedCount, q.clues.length); c++) {
+          html += `<div class="clue-card">${q.clues[c]}</div>`;
+        }
+        html += `</div>`;
+        if (!prevRecord && riddleRevealedCount < q.clues.length) {
+          html += `
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="revealNextRiddleClue('${q.id}')">
+                <i data-lucide="lightbulb" aria-hidden="true"></i>
+                <span>نمایش سرنخ بعدی (${toPersianDigits(riddleRevealedCount)} از ${toPersianDigits(q.clues.length)})</span>
+              </button>
+            </div>
+          `;
+        }
+        html += `<div class="options-grid">`;
+        const letters = [`الف`, `ب`, `ج`, `د`];
+        q.options.forEach((opt, i) => {
+          let cls = `option-btn`;
+          let disabledAttr = ``;
+          if (prevRecord) {
+            disabledAttr = `disabled`;
+            if (i === q.correctIndex) cls += ` is-correct`;
+            else if (prevRecord.chosenIndex === i) cls += ` is-wrong`;
+          }
+          html += `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="submitRiddleQuestion('${q.id}', ${i})">
+              <span style="display:flex; align-items:center; gap: var(--space-sm);">
+                <span class="option-index">${letters[i]}</span>
+                <span>${opt}</span>
+              </span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === `matching`) {
+        if (matchingRuntime.qId !== q.id) {
+          const shuffled = q.pairs.map((p) => ({ id: p.id, text: p.right }));
+          // Deterministic pleasant permutation so pairs don't line up horizontally
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = (i * 2 + 1) % (i + 1);
+            const tmp = shuffled[i];
+            shuffled[i] = shuffled[j];
+            shuffled[j] = tmp;
+          }
+          matchingRuntime = {
+            qId: q.id,
+            selectedLeft: null,
+            matchedIds: prevRecord ? q.pairs.map((p) => p.id) : [],
+            rightOrder: shuffled,
+            mistakes: 0
+          };
+        }
+
+        html += `
+          <div class="matching-grid">
+            <div class="match-column">
+              <div class="match-col-title">ستون اول (کلیک برای انتخاب)</div>
+              ${q.pairs.map((p) => {
+                const isMatched = matchingRuntime.matchedIds.includes(p.id);
+                const isSel = matchingRuntime.selectedLeft === p.id;
+                const cls = `match-item ${isMatched ? `is-matched` : ``} ${isSel ? `is-selected` : ``}`;
+                return `
+                  <button type="button" class="${cls}" ${isMatched ? `disabled` : ``} onclick="selectMatchLeft('${q.id}', '${p.id}')">
+                    <span>${p.left}</span>
+                    ${isMatched ? `<i data-lucide="check" aria-hidden="true"></i>` : ``}
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            <div class="match-column">
+              <div class="match-col-title">ستون دوم (جفت متناظر را برگزینید)</div>
+              ${matchingRuntime.rightOrder.map((r) => {
+                const isMatched = matchingRuntime.matchedIds.includes(r.id);
+                const cls = `match-item ${isMatched ? `is-matched` : ``}`;
+                return `
+                  <button type="button" id="match-right-${r.id}" class="${cls}" ${isMatched ? `disabled` : ``} onclick="selectMatchRight('${q.id}', '${r.id}')">
+                    <span>${r.text}</span>
+                    ${isMatched ? `<i data-lucide="check" aria-hidden="true"></i>` : ``}
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+          </div>
+        `;
+      } else if (q.type === `descriptive`) {
+        const savedText = prevRecord && prevRecord.essayText ? prevRecord.essayText : ``;
+        html += `
+          <div class="descriptive-area">
+            <div class="field-group">
+              <label class="field-label" for="essay-input-${q.id}">تحلیل و پاسخ تشریحی شما (بر پایه آیات و مفاهیم درس دوم):</label>
+              <textarea
+                id="essay-input-${q.id}"
+                class="essay-textarea"
+                placeholder="پاسخ تحلیلی خود را با جملات کامل بنویسید..."
+                ${prevRecord ? `readonly` : ``}
+              >${savedText}</textarea>
+            </div>
+            ${!prevRecord ? `
+              <div>
+                <button type="button" class="btn btn-primary" onclick="submitDescriptiveQuestion('${q.id}')">
+                  <i data-lucide="sparkles" aria-hidden="true"></i>
+                  <span>ثبت و ارزیابی هوشمند پاسخ تشریحی</span>
+                </button>
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }
+
+      stage.innerHTML = html;
+
+      // Render Feedback if solved
+      if (prevRecord) {
+        renderFeedbackBox(q, prevRecord);
+      } else {
+        feedbackBox.innerHTML = ``;
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function resetFiltersToAll() {
+      appState.filters = { diff: `all`, qtype: `all`, topic: `all` };
+      appState.currentQId = QUESTIONS[0].id;
+      applyFiltersAndRefresh();
+    }
+
+    // =========================================================================
+    // 6. SCORING & SUBMISSION LOGIC
+    // =========================================================================
+    function computeEarnedPoints(q, isCorrect, extraBonus) {
+      if (!isCorrect) return 0;
+      const base = DIFF_POINTS[q.difficulty] || 10;
+      const speedBonus = questionSeconds <= 25 ? 5 : (questionSeconds <= 50 ? 2 : 0);
+      const streakBonus = appState.streak >= 2 ? Math.min(appState.streak * 2, 10) : 0;
+      return base + speedBonus + streakBonus + (extraBonus || 0);
+    }
+
+    function finalizeAnswer(q, isCorrect, extraInfo) {
+      if (appState.solved[q.id]) return;
+
+      if (isCorrect) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+      } else {
+        appState.streak = 0;
+      }
+
+      const pts = computeEarnedPoints(q, isCorrect, extraInfo.bonus || 0);
+      appState.score += pts;
+      appState.solved[q.id] = Object.assign({
+        correct: isCorrect,
+        points: pts,
+        secondsSpent: questionSeconds
+      }, extraInfo);
+
+      evaluateBadges();
+      renderKPIs();
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function submitChoiceQuestion(qId, chosenIdx) {
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (!q || appState.solved[qId]) return;
+      const isCorrect = chosenIdx === q.correctIndex;
+      finalizeAnswer(q, isCorrect, { chosenIndex: chosenIdx });
+    }
+
+    function submitTFQuestion(qId, chosenBool) {
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (!q || appState.solved[qId]) return;
+      const isCorrect = chosenBool === q.correctBool;
+      finalizeAnswer(q, isCorrect, { chosenBool: chosenBool });
+    }
+
+    function revealNextRiddleClue(qId) {
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      if (riddleRevealedCount < q.clues.length) {
+        riddleRevealedCount += 1;
+        renderCurrentQuestion();
+      }
+    }
+
+    function submitRiddleQuestion(qId, chosenIdx) {
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (!q || appState.solved[qId]) return;
+      const isCorrect = chosenIdx === q.correctIndex;
+      const clueBonus = isCorrect && riddleRevealedCount === 1 ? 8 : (isCorrect && riddleRevealedCount === 2 ? 4 : 0);
+      finalizeAnswer(q, isCorrect, { chosenIndex: chosenIdx, bonus: clueBonus });
+    }
+
+    function selectMatchLeft(qId, pairId) {
+      if (appState.solved[qId]) return;
+      matchingRuntime.selectedLeft = pairId;
+      renderCurrentQuestion();
+    }
+
+    function selectMatchRight(qId, rightPairId) {
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (!q || appState.solved[qId]) return;
+      if (!matchingRuntime.selectedLeft) return;
+
+      if (matchingRuntime.selectedLeft === rightPairId) {
+        if (!matchingRuntime.matchedIds.includes(rightPairId)) {
+          matchingRuntime.matchedIds.push(rightPairId);
+        }
+        matchingRuntime.selectedLeft = null;
+        if (matchingRuntime.matchedIds.length === q.pairs.length) {
+          const bonus = matchingRuntime.mistakes === 0 ? 10 : 0;
+          finalizeAnswer(q, true, {
+            mistakes: matchingRuntime.mistakes,
+            bonus: q.pairs.length * 5 - DIFF_POINTS[q.difficulty] + bonus
+          });
+        } else {
+          renderCurrentQuestion();
+        }
+      } else {
+        matchingRuntime.mistakes += 1;
+        appState.matchingMistakes += 1;
+        const rightBtn = document.getElementById(`match-right-` + rightPairId);
+        if (rightBtn) {
+          rightBtn.classList.add(`is-flash-wrong`);
+          setTimeout(() => {
+            rightBtn.classList.remove(`is-flash-wrong`);
+          }, 500);
+        }
+      }
+    }
+
+    function submitDescriptiveQuestion(qId) {
+      const q = QUESTIONS.find((item) => item.id === qId);
+      const textarea = document.getElementById(`essay-input-` + qId);
+      const feedbackBox = document.getElementById(`feedback-container`);
+      if (!q || !textarea || appState.solved[qId]) return;
+
+      const text = textarea.value.trim();
+      if (text.length < 15) {
+        if (feedbackBox) {
+          feedbackBox.innerHTML = `
+            <div class="feedback-panel is-negative">
+              <div class="feedback-title">پاسخ بسیار کوتاه است</div>
+              <p style="margin:0;">لطفاً دست‌کم یک جمله کامل (حداقل ۱۵ نویسه) بنویسید تا سیستم هوشمند کلیدواژه‌ها و مفاهیم آن را ارزیابی کند.</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      const normalized = text.replace(/ي/g, `ی`).replace(/ك/g, `ک`);
+      let hits = 0;
+      const hitList = [];
+      q.keywords.forEach((kw) => {
+        if (normalized.includes(kw)) {
+          hits += 1;
+          hitList.push(kw);
+        }
+      });
+
+      const isStrong = hits >= 2;
+      const matchBonus = Math.min(hits * 3, 12);
+      finalizeAnswer(q, true, {
+        essayText: text,
+        keywordHits: hits,
+        hitList: hitList,
+        bonus: isStrong ? matchBonus : 0
+      });
+    }
+
+    function renderFeedbackBox(q, record) {
+      const box = document.getElementById(`feedback-container`);
+      if (!box) return;
+
+      if (q.type === `descriptive`) {
+        box.innerHTML = `
+          <div class="feedback-panel is-info">
+            <div class="feedback-title">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <span>ارزیابی هوشمند پاسخ تشریحی (+${toPersianDigits(record.points)} امتیاز)</span>
+            </div>
+            <p style="margin:0;">تعداد مفاهیم کلیدی شناسایی‌شده در نوشتهٔ شما: <strong>${toPersianDigits(record.keywordHits || 0)}</strong> مفهوم${record.hitList && record.hitList.length > 0 ? ` (${record.hitList.join(`، `)})` : ``}.</p>
+            <div>
+              <strong>معیارهای پاسخ جامع کتاب:</strong>
+              <div class="rubric-list">
+                ${q.rubricItems.map((item) => `<div class="rubric-chip is-hit"><i data-lucide="check" aria-hidden="true"></i><span>${item}</span></div>`).join(``)}
+              </div>
+            </div>
+            <div class="feedback-explanation">
+              <strong>پاسخ تشریحی جامع:</strong> ${q.modelAnswer}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const cls = record.correct ? `is-positive` : `is-negative`;
+      const heading = record.correct
+        ? `آفرین! پاسخ کاملاً درست است (+${toPersianDigits(record.points)} امتیاز)`
+        : `پاسخ نیاز به مرور دوباره دارد (۰ امتیاز — با دقت به پاسخ تشریحی توجه کنید)`;
+      const iconName = record.correct ? `sparkles` : `info`;
+
+      box.innerHTML = `
+        <div class="feedback-panel ${cls}">
+          <div class="feedback-title">
+            <i data-lucide="${iconName}" aria-hidden="true"></i>
+            <span>${heading}</span>
+          </div>
+          <div class="feedback-explanation">
+            <strong>پاسخ تشریحی جامع:</strong> ${q.explanation}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. BADGES, KPIs, PROGRESS REPORT & LEADERBOARD
+    // =========================================================================
+    function evaluateBadges() {
+      const unlocked = new Set(appState.badgesUnlocked);
+      const solvedIds = Object.keys(appState.solved);
+      const correctCount = solvedIds.filter((id) => appState.solved[id].correct).length;
+
+      if (appState.studentName && correctCount >= 1) unlocked.add(`b_seeker`);
+
+      const quranSolved = QUESTIONS.filter((q) => q.ayahKey && appState.solved[q.id] && appState.solved[q.id].correct).length;
+      if (quranSolved >= 5) unlocked.add(`b_quran`);
+
+      if (appState.bestStreak >= 5) unlocked.add(`b_streak`);
+
+      const matchSolved = QUESTIONS.filter((q) => q.type === `matching` && appState.solved[q.id]).length;
+      if (matchSolved >= 2) unlocked.add(`b_matcher`);
+
+      const barrierQuestions = QUESTIONS.filter((q) => q.topic === `barriers`);
+      const allBarriersDone = barrierQuestions.every((q) => Boolean(appState.solved[q.id]));
+      if (allBarriersDone && barrierQuestions.length > 0) unlocked.add(`b_warrior`);
+
+      if (appState.score >= 250 && solvedIds.length >= 20) unlocked.add(`b_flight`);
+
+      appState.badgesUnlocked = Array.from(unlocked);
+    }
+
+    function getStudentRankTitle(score) {
+      if (score >= 400) return `پرواز در اوج`;
+      if (score >= 250) return `متفکر خردمند`;
+      if (score >= 120) return `رهرو بیدار`;
+      return `جویندهٔ راه`;
+    }
+
+    function renderKPIs() {
+      const solvedIds = Object.keys(appState.solved);
+      const correctCount = solvedIds.filter((id) => appState.solved[id].correct).length;
+      const accuracy = solvedIds.length > 0 ? Math.round((correctCount / solvedIds.length) * 100) : 0;
+
+      const scoreEl = document.getElementById(`kpi-score`);
+      const rankEl = document.getElementById(`kpi-rank-label`);
+      const progEl = document.getElementById(`kpi-progress`);
+      const accEl = document.getElementById(`kpi-accuracy`);
+      const badgeEl = document.getElementById(`kpi-badges`);
+      const streakEl = document.getElementById(`kpi-streak`);
+      const timerEl = document.getElementById(`kpi-timer`);
+
+      if (scoreEl) scoreEl.textContent = toPersianDigits(appState.score);
+      if (rankEl) rankEl.textContent = `سطح: ${getStudentRankTitle(appState.score)}`;
+      if (progEl) progEl.textContent = `${toPersianDigits(solvedIds.length)} از ${toPersianDigits(QUESTIONS.length)}`;
+      if (accEl) accEl.textContent = `دقت پاسخ‌گویی: ${toPersianDigits(accuracy)}٪`;
+      if (badgeEl) badgeEl.textContent = `${toPersianDigits(appState.badgesUnlocked.length)} از ${toPersianDigits(HONOR_BADGES.length)}`;
+      if (streakEl) streakEl.textContent = `زنجیره درست متوالی: ${toPersianDigits(appState.streak)}`;
+      if (timerEl) timerEl.textContent = formatClock(appState.totalSeconds);
+    }
+
+    function renderBadgesAndLeaderboard() {
+      const bGrid = document.getElementById(`badges-grid`);
+      if (bGrid) {
+        bGrid.innerHTML = HONOR_BADGES.map((b) => {
+          const isUnlocked = appState.badgesUnlocked.includes(b.id);
+          return `
+            <article class="honor-badge ${isUnlocked ? `is-unlocked` : ``}">
+              <div class="honor-icon">
+                <i data-lucide="${b.icon}" aria-hidden="true"></i>
+              </div>
+              <h3 style="margin:0; font-size: var(--subhead-size);">${b.title}</h3>
+              <p style="margin:0; font-size: var(--label-size); color: var(--on-surface-variant);">${b.desc}</p>
+              <span class="${isUnlocked ? `badge-emerald` : `badge-brass`}">
+                ${isUnlocked ? `کسب‌شده` : `در انتظار فتح`}
+              </span>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      const lbBody = document.getElementById(`leaderboard-table-body`);
+      if (lbBody) {
+        const solvedCount = Object.keys(appState.solved).length;
+        const currentEntry = {
+          name: appState.studentName || `دانش‌آموز فعلی (شما)`,
+          score: appState.score,
+          solved: solvedCount,
+          badges: appState.badgesUnlocked.length,
+          level: getStudentRankTitle(appState.score),
+          isCurrent: true
+        };
+        const rows = [currentEntry].concat(BENCHMARK_PEERS.map((p) => Object.assign({ isCurrent: false }, p)));
+        rows.sort((a, b) => b.score - a.score);
+
+        lbBody.innerHTML = rows.map((r, idx) => `
+          <tr class="${r.isCurrent ? `is-current-user` : ``}">
+            <td>${toPersianDigits(idx + 1)}</td>
+            <td>${r.name}${r.isCurrent ? ` (شما)` : ``}</td>
+            <td>${r.level}</td>
+            <td>${toPersianDigits(r.solved)} از ${toPersianDigits(QUESTIONS.length)}</td>
+            <td>${toPersianDigits(r.badges)} مدال</td>
+            <td>${toPersianDigits(r.score)} امتیاز</td>
+          </tr>
+        `).join(``);
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderProgressReport() {
+      const nameSpan = document.getElementById(`report-student-name`);
+      if (nameSpan) nameSpan.textContent = appState.studentName || `دانش‌آموز مهمان`;
+
+      // Breakdown bars by question type and difficulty
+      const barsEl = document.getElementById(`breakdown-bars`);
+      if (barsEl) {
+        const typeKeys = Object.keys(TYPE_LABELS);
+        let barsHtml = ``;
+        typeKeys.forEach((tk) => {
+          const allOfT = QUESTIONS.filter((q) => q.type === tk);
+          const doneOfT = allOfT.filter((q) => appState.solved[q.id] && appState.solved[q.id].correct);
+          const pct = allOfT.length ? Math.round((doneOfT.length / allOfT.length) * 100) : 0;
+          barsHtml += `
+            <div class="stat-row">
+              <div class="stat-row-head">
+                <span>${TYPE_LABELS[tk]}</span>
+                <span>${toPersianDigits(doneOfT.length)} از ${toPersianDigits(allOfT.length)} (${toPersianDigits(pct)}٪)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        });
+        barsEl.innerHTML = barsHtml;
+      }
+
+      // History table
+      const hBody = document.getElementById(`history-table-body`);
+      if (hBody) {
+        const solvedKeys = Object.keys(appState.solved);
+        if (solvedKeys.length === 0) {
+          hBody.innerHTML = `
+            <tr>
+              <td colspan="6" style="text-align:center; color: var(--on-surface-variant);">
+                هنوز به پرسشی پاسخ نداده‌اید. به بخش «میدان بازی» بروید و نخستین مرحله را آغاز کنید.
+              </td>
+            </tr>
+          `;
+        } else {
+          hBody.innerHTML = solvedKeys.map((id, i) => {
+            const q = QUESTIONS.find((item) => item.id === id);
+            const rec = appState.solved[id];
+            if (!q) return ``;
+            return `
+              <tr>
+                <td>${toPersianDigits(i + 1)}</td>
+                <td>${q.title}</td>
+                <td>${TYPE_LABELS[q.type]}</td>
+                <td>${DIFF_LABELS[q.difficulty]}</td>
+                <td>${rec.correct ? `درست / تکمیل‌شده` : `نیاز به مرور`}</td>
+                <td>+${toPersianDigits(rec.points)}</td>
+              </tr>
+            `;
+          }).join(``);
+        }
+      }
+
+      // Chart.js topic breakdown
+      const canvas = document.getElementById(`topic-performance-chart`);
+      if (canvas && window.Chart) {
+        const topicKeys = Object.keys(TOPIC_LABELS);
+        const labels = topicKeys.map((k) => TOPIC_LABELS[k]);
+        const totals = topicKeys.map((k) => QUESTIONS.filter((q) => q.topic === k).length);
+        const correctCounts = topicKeys.map((k) => QUESTIONS.filter((q) => q.topic === k && appState.solved[q.id] && appState.solved[q.id].correct).length);
+
+        if (topicChartInstance) {
+          topicChartInstance.destroy();
+        }
+        const styleRoot = getComputedStyle(document.documentElement);
+        const c1 = styleRoot.getPropertyValue(`--data-1`).trim();
+        const cCtx = styleRoot.getPropertyValue(`--data-context`).trim();
+        const cInk = styleRoot.getPropertyValue(`--on-surface`).trim();
+
+        topicChartInstance = new window.Chart(canvas.getContext(`2d`), {
+          type: `bar`,
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: `پاسخ‌های درست`,
+                data: correctCounts,
+                backgroundColor: c1,
+                borderRadius: 4
+              },
+              {
+                label: `کل سؤالات محور`,
+                data: totals,
+                backgroundColor: cCtx,
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: {
+                  color: cInk,
+                  font: { family: `Vazirmatn`, size: 12 }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1, color: cInk, font: { family: `Vazirmatn` } }
+              },
+              x: {
+                ticks: { color: cInk, font: { family: `Vazirmatn`, size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function exportProgressReport() {
+      const name = appState.studentName || `دانش‌آموز مهمان`;
+      const solvedIds = Object.keys(appState.solved);
+      const correctCount = solvedIds.filter((id) => appState.solved[id].correct).length;
+      const lines = [
+        `کارنامه بازی آموزشی درس دوم: قدرت پرواز (سرمایه‌های انسان)`,
+        `تهیه‌کننده برنامه: لیلا بیگی خردمند`,
+        `نام دانش‌آموز: ${name}`,
+        `امتیاز کل: ${appState.score}`,
+        `سطح علمی: ${getStudentRankTitle(appState.score)}`,
+        `تعداد سؤالات پاسخ‌داده‌شده: ${solvedIds.length} از ${QUESTIONS.length}`,
+        `تعداد پاسخ‌های درست: ${correctCount}`,
+        `تعداد مدال‌ها: ${appState.badgesUnlocked.length} از ${HONOR_BADGES.length}`,
+        `مدت زمان مطالعه و بازی: ${formatClock(appState.totalSeconds)}`,
+        `----------------------------------------`
+      ];
+      solvedIds.forEach((id, i) => {
+        const q = QUESTIONS.find((item) => item.id === id);
+        const r = appState.solved[id];
+        if (q) {
+          lines.push(`${i + 1}. [${TYPE_LABELS[q.type]} - ${DIFF_LABELS[q.difficulty]}] ${q.title} -> ${r.correct ? `درست` : `نادرست`} (+${r.points} امتیاز)`);
+        }
+      });
+      const textContent = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `karnameh-ghodrat-parvaz.txt`
+        });
+      }
+    }
+
+    function renderAtlas() {
+      const grid = document.getElementById(`atlas-grid`);
+      if (!grid) return;
+      grid.innerHTML = ATLAS_CARDS.map((card) => `
+        <article class="atlas-card">
+          <span class="badge-emerald" style="justify-self:start;">${card.tag}</span>
+          <h3 style="margin:0; font-size: var(--subhead-size); color: var(--primary);">${card.title}</h3>
+          <p style="margin:0; color: var(--on-surface-variant);">${card.body}</p>
+        </article>
+      `).join(``);
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
